@@ -1,0 +1,45 @@
+test_batch_approval (test_analysis.Design.test_batch_approval) ... ok
+test_jansen (test_analysis.Design.test_jansen) ... ok
+test_suggest (test_analysis.Design.test_suggest) ... ok
+test_alignment (test_analysis.Inversion.test_alignment) ... ok
+test_cli (test_analysis.Inversion.test_cli) ... ok
+test_discharge (test_analysis.Inversion.test_discharge) ... ok
+test_eis (test_analysis.Inversion.test_eis) ... ok
+test_gitt (test_analysis.Inversion.test_gitt) ... ok
+test_independence (test_analysis.Inversion.test_independence) ... ok
+test_profile (test_analysis.Inversion.test_profile) ... ok
+test_thermal (test_analysis.Inversion.test_thermal) ... ok
+test_dbss_restrictions_and_fixture (test_bridge.Cases.test_dbss_restrictions_and_fixture) ... ok
+test_dxf_section (test_bridge.Cases.test_dxf_section) ... ok
+test_import_review (test_bridge.Cases.test_import_review) ... ok
+test_json_and_literature (test_bridge.Cases.test_json_and_literature) ... ok
+test_map_review (test_bridge.Cases.test_map_review) ... ok
+test_pdf (test_bridge.Cases.test_pdf) ... ok
+test_pores (test_bridge.Cases.test_pores) ... ok
+test_spreadsheet (test_bridge.Cases.test_spreadsheet) ... ok
+test_stack (test_bridge.Cases.test_stack) ... ok
+test_step_section (test_bridge.Cases.test_step_section) ... ok
+test_stl_section (test_bridge.Cases.test_stl_section) ... ok
+test_virtual (test_bridge.Cases.test_virtual) ... ok
+test_mesh_tracks_plating (test_chat_moving.ChatAndMotion.test_mesh_tracks_plating) ... ok
+test_packet (test_chat_moving.ChatAndMotion.test_packet) ... ok
+test_planar_exact_transport (test_chat_moving.ChatAndMotion.test_planar_exact_transport) ... ok
+test_questions_and_version (test_chat_moving.ChatAndMotion.test_questions_and_version) ... ok
+test_approval (test_engine.Methods.test_approval) ... ok
+test_autonomy (test_engine.Methods.test_autonomy) ... ok
+test_blank (test_engine.Methods.test_blank) ... ok
+test_comparison (test_engine.Methods.test_comparison) ... ok
+test_contact_and_filling (test_engine.Methods.test_contact_and_filling) ... ok
+test_every_example (test_engine.Methods.test_every_example) ... ok
+test_fail_safe (test_engine.Methods.test_fail_safe) ... ok
+test_heat (test_engine.Methods.test_heat) ... ok
+test_map (test_engine.Methods.test_map) ... ok
+test_solid (test_engine.Methods.test_solid) ... ok
+test_tab_constant_source (test_engine.Methods.test_tab_constant_source) ... ok
+test_volume_import (test_engine.Methods.test_volume_import) ... ok
+test_voxel (test_engine.Methods.test_voxel) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 19.118s
+
+OK

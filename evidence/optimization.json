@@ -1,0 +1,50 @@
+{
+  "settings": {
+    "factors": {
+      "e1": [
+        0.35,
+        0.48
+      ],
+      "tau1": [
+        2.4,
+        4.4
+      ]
+    },
+    "objectives": {
+      "沉积厚度 CV (%)": "min",
+      "端电压降 (mV)": "min"
+    },
+    "seed": 137,
+    "n": 8,
+    "method": "lhs"
+  },
+  "pareto_rows_1based": [
+    2
+  ],
+  "pareto": [
+    {
+      "e1": 0.4405620614262125,
+      "tau1": 2.9936695087474168,
+      "沉积厚度 CV (%)": 2.156232088680046,
+      "端电压降 (mV)": 16.582755376055538
+    }
+  ],
+  "next_design_only": {
+    "e1": 0.4798696284089237,
+    "tau1": 2.5506061777472495
+  },
+  "expected_improvement_standardized": 0.28872081775383723,
+  "rbf_length_scaled": 0.64,
+  "training_points": 8,
+  "posterior_mean_standardized": 1.1531228153376432,
+  "posterior_sd_standardized": 0.2997313350422602,
+  "conditional_loo_rmse": 0.2400748048582057,
+  "scope": "仅提出一个连续候选点。目标按方向标准化后等权平均。请先核验偏好、物理约束和实验可行性，未自动执行。",
+  "action": "optimize",
+  "inputs_sha256": {
+    "settings": "28667e4270b2cd699ab211035d6843eabd0c15a322341f26109179ef7da718d6",
+    "observations": "b234919a41e6d2a4abcb496ea4e96a7b2bcc88c63df58f8d480024d5647c0d0e"
+  },
+  "numpy": "2.2.6",
+  "scipy": "1.15.3"
+}

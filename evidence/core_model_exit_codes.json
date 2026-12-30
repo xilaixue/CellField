@@ -1,0 +1,19 @@
+{
+  "separator": 0,
+  "growth": 0,
+  "wetting": 0,
+  "pressure": 0,
+  "discharge": 0,
+  "gitt": 0,
+  "eis": 0,
+  "cv": 0,
+  "thermal": 0,
+  "poisson": 0,
+  "phase": 0,
+  "conduction": 0,
+  "voxel": 0,
+  "crossover": 0,
+  "reaction": 0,
+  "solid": 0,
+  "moving": 0
+}
