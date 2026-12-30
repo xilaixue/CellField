@@ -1,0 +1,14 @@
+﻿自检,通过
+全域电流误差,True
+节点电流残差,True
+近层与其余层固相体积误差,True
+BV 残差 (V),True
+恒流约束误差,True
+平均体积误差,True
+热量积分误差,True
+小压缩范围,True
+界面斜率上限,True
+界面移动相对扩散缓慢,True
+横向解析度,True
+网格加倍,True
+时间步减半,True
