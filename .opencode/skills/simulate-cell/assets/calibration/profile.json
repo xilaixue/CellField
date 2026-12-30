@@ -1,0 +1,22 @@
+{
+  "bounds": {
+    "base_um": [
+      0,
+      2
+    ],
+    "peak_um": [
+      0.01,
+      5
+    ],
+    "center_um": [
+      -10,
+      10
+    ],
+    "sigma_um": [
+      0.1,
+      10
+    ]
+  },
+  "fixed": {},
+  "max_holdout_rmse": 0.05
+}

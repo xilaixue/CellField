@@ -1,0 +1,19 @@
+{
+  "factors": {
+    "x": [
+      0,
+      1
+    ],
+    "y": [
+      0,
+      1
+    ]
+  },
+  "objectives": {
+    "response": "max",
+    "cost": "min"
+  },
+  "seed": 137,
+  "n": 16,
+  "method": "lhs"
+}

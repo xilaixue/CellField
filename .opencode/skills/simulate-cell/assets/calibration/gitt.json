@@ -1,0 +1,18 @@
+{
+  "bounds": {
+    "U0_V": [
+      2,
+      5
+    ],
+    "D_m2_s": [
+      1e-18,
+      1e-10
+    ]
+  },
+  "fixed": {
+    "J_mol_m2_s": 1e-05,
+    "slope_V_m3_mol": -1e-05,
+    "L_m": 2e-05
+  },
+  "max_holdout_rmse": 0.001
+}

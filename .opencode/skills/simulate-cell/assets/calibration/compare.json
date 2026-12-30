@@ -1,0 +1,9 @@
+{
+  "x": "x_um",
+  "x_unit": "um",
+  "y": "j_A_m2",
+  "y_unit": "A/m2",
+  "source": "synthetic linear example",
+  "max_rmse": 0.025,
+  "max_abs": 0.04
+}
