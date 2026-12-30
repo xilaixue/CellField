@@ -1,0 +1,3 @@
+# Optional, not in the base wheel set. Use IT's approved mirror or an independent wheelhouse.
+pybamm==25.10.2
+cadquery==2.7.0
