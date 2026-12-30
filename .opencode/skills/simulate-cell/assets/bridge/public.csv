@@ -1,0 +1,10 @@
+material,property,value,unit,conditions,source
+Celgard 2500,porosity,0.55,1,nominal PP separator specification,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2500,thickness,25,µm,nominal PP separator specification,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2500,tau_factor,2.5,1,blocking EIS reported SD 0.2,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2500,macmullin,4.5,1,blocking EIS reported SD 0.3,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2325,porosity,0.39,1,nominal trilayer separator specification,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2325,thickness,25,µm,nominal trilayer separator specification,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2325,tau_factor,4.1,1,blocking EIS reported SD 0.2,https://doi.org/10.1149/2.1141607jes Table II
+Celgard 2325,macmullin,10,1,blocking EIS reported SD 0.6,https://doi.org/10.1149/2.1141607jes Table II
+1M LiPF6 EC:EMC 3:7 w:w + 2% VC,conductivity,0.925,S/m,Table II 9.25 mS/cm converted to S/m - verify temperature before reuse,https://doi.org/10.1149/2.1141607jes Table II
