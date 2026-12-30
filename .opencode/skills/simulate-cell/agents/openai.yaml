@@ -1,0 +1,4 @@
+interface:
+  display_name: "CellField 电池多物理场仿真"
+  short_description: "在本地检验物理输入，求解隔膜传输等电池模型，复核并导出可重现结果"
+  default_prompt: "使用 $simulate-cell 运行双层隔膜示例，检查网格、守恒与局限。"
