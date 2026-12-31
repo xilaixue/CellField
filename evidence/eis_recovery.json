@@ -187,7 +187,8 @@
     2.5498498394219946
   ],
   "diagnostics": {
-    "arc_peak_Hz": 15.915494309189544
+    "arc_peak_Hz": 15.915494309189544,
+    "input_imaginary_convention": "Im(Z)"
   },
   "flags": [],
   "status": "screen_passed",

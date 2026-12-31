@@ -1,0 +1,667 @@
+{
+  "version": "1.2.0",
+  "mode": "synthetic",
+  "checks": {
+    "separator_failed_internal_checks": true,
+    "separator_thickness": true,
+    "moving_failed_internal_checks": true,
+    "moving_thickness": true,
+    "film_limit": true,
+    "film_lateral_spread": true,
+    "cottrell_250": true,
+    "charge_250": true,
+    "constant_flux_surface_250": true,
+    "cottrell_1000": true,
+    "charge_1000": true,
+    "constant_flux_surface_1000": true,
+    "symmetric_bv": true,
+    "cv_failed_internal_checks": true,
+    "nernst_max_residual": true,
+    "cv_peak_directions": true,
+    "cv_cathodic_peak": true,
+    "cv_fast_failed_internal_checks": true,
+    "cv_scan_scaling": true,
+    "cv_first_peak": true,
+    "cv_half_peak_width": true,
+    "cv_history_ratio": true,
+    "cv_nicholson_estimate": true,
+    "turn_200_failed_internal_checks": true,
+    "cv_separation_200": true,
+    "turn_300_failed_internal_checks": true,
+    "cv_separation_300": true,
+    "rc_current_at_tau": true,
+    "rc_charge_at_tau": true,
+    "eis_failed_internal_checks": true,
+    "eis_complex_residual": true,
+    "eis_arc_radius": true,
+    "eis_sign_pair": true,
+    "gitt_failed_internal_checks": true,
+    "gitt_ohmic": true,
+    "gitt_recovery": true
+  },
+  "records": {
+    "separator_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "separator_thickness": {
+      "observed": 0.1616826066432365,
+      "expected": 0.16168260663768994,
+      "unit": "µm",
+      "absolute_error": 5.5465632087248196e-12,
+      "absolute_tolerance": 1e-08,
+      "basis": "B&F 2e (1.4.1, 11.3.11) + unit efficiency and dense molar volume"
+    },
+    "moving_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "moving_thickness": {
+      "observed": 0.16168260664323647,
+      "expected": 0.16168260663768994,
+      "unit": "µm",
+      "absolute_error": 5.546535453149204e-12,
+      "absolute_tolerance": 1e-08,
+      "basis": "B&F 2e (1.4.1, 11.3.11) + unit efficiency and dense molar volume"
+    },
+    "film_limit": {
+      "observed": 1.9297066424661893,
+      "expected": 1.9297066424662004,
+      "unit": "A/m²",
+      "absolute_error": 1.1102230246251565e-14,
+      "absolute_tolerance": 1e-09,
+      "basis": "B&F 2e (1.4.3–9), diffusion only"
+    },
+    "film_lateral_spread": {
+      "observed": 5.773159728050814e-15,
+      "expected": 0.0,
+      "unit": "A/m²",
+      "absolute_error": 5.773159728050814e-15,
+      "absolute_tolerance": 1e-09,
+      "basis": "Translational symmetry of the homogeneous slab"
+    },
+    "cottrell_250": {
+      "observed": 3.448358233883462,
+      "expected": 3.4428361579241415,
+      "unit": "A/m²",
+      "absolute_error": 0.005522075959320638,
+      "absolute_tolerance": 0.006885672315848283,
+      "basis": "B&F 2e (5.2.11), planar absorbing boundary at t=0.25 s"
+    },
+    "charge_250": {
+      "observed": 1.7203851590484869,
+      "expected": 1.7214180789620708,
+      "unit": "C/m²",
+      "absolute_error": 0.0010329199135838962,
+      "absolute_tolerance": 0.0034428361579241415,
+      "basis": "B&F 2e (5.8.1), integrated diffusion charge only"
+    },
+    "constant_flux_surface_250": {
+      "observed": 0.5001998596676291,
+      "expected": 0.5,
+      "unit": "mol/m³",
+      "absolute_error": 0.0001998596676291431,
+      "absolute_tolerance": 0.001,
+      "basis": "B&F 2e (8.2.13–14), planar flux to nominal depletion"
+    },
+    "cottrell_1000": {
+      "observed": 1.7221070682698534,
+      "expected": 1.7214180789620708,
+      "unit": "A/m²",
+      "absolute_error": 0.0006889893077826059,
+      "absolute_tolerance": 0.0034428361579241415,
+      "basis": "B&F 2e (5.2.11), planar absorbing boundary at t=1.0 s"
+    },
+    "charge_1000": {
+      "observed": 3.4423197238869965,
+      "expected": 3.4428361579241415,
+      "unit": "C/m²",
+      "absolute_error": 0.0005164340371450749,
+      "absolute_tolerance": 0.006885672315848283,
+      "basis": "B&F 2e (5.8.1), integrated diffusion charge only"
+    },
+    "constant_flux_surface_1000": {
+      "observed": 9.998248971326493e-05,
+      "expected": 0.0,
+      "unit": "mol/m³",
+      "absolute_error": 9.998248971326493e-05,
+      "absolute_tolerance": 0.001,
+      "basis": "B&F 2e (8.2.13–14), planar flux to nominal depletion"
+    },
+    "symmetric_bv": {
+      "observed": 20.000000000321677,
+      "expected": 20.0,
+      "unit": "A/m²",
+      "absolute_error": 3.2167690733331256e-10,
+      "absolute_tolerance": 1e-07,
+      "basis": "B&F 2e (3.4.11), uniform interface, cathodic positive"
+    },
+    "cv_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "nernst_max_residual": {
+      "observed": 2.220446049250313e-16,
+      "expected": 0.0,
+      "unit": "V",
+      "absolute_error": 2.220446049250313e-16,
+      "absolute_tolerance": 1e-10,
+      "basis": "B&F 2e (1.4.12), one electron, ideal reversible couple"
+    },
+    "cv_peak_directions": {
+      "observed": 1.0,
+      "expected": 1.0,
+      "unit": "boolean",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "B&F 2e p. 25, cathodic positive after conversion"
+    },
+    "cv_cathodic_peak": {
+      "observed": 0.18998092531492797,
+      "expected": 0.18996313744835028,
+      "unit": "mA/cm²",
+      "absolute_error": 1.7787866577689826e-05,
+      "absolute_tolerance": 0.0018996313744835027,
+      "basis": "B&F 2e (6.2.18), reversible Randles–Ševčík peak per geometric area"
+    },
+    "cv_fast_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "cv_scan_scaling": {
+      "observed": 2.0,
+      "expected": 2.0,
+      "unit": "ratio",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 1e-06,
+      "basis": "IUPAC 09143, fourfold scan rate at fixed window"
+    },
+    "cv_first_peak": {
+      "observed": 0.17149999999999999,
+      "expected": 0.17150692975471582,
+      "unit": "V",
+      "absolute_error": 6.929754715834235e-06,
+      "absolute_tolerance": 0.0006,
+      "basis": "B&F 2e (6.2.20), equal diffusion coefficients"
+    },
+    "cv_half_peak_width": {
+      "observed": 56.57545820787335,
+      "expected": 56.52367406638885,
+      "unit": "mV",
+      "absolute_error": 0.05178414148450372,
+      "absolute_tolerance": 0.6,
+      "basis": "B&F 2e (6.2.22), potential at half height on the forward scan"
+    },
+    "cv_history_ratio": {
+      "observed": 1.0000000000000018,
+      "expected": 1.0,
+      "unit": "ratio",
+      "absolute_error": 1.7763568394002505e-15,
+      "absolute_tolerance": 0.01,
+      "basis": "B&F 2e section 6.5.1, stable product and modelled decaying baseline"
+    },
+    "cv_nicholson_estimate": {
+      "observed": 1.006088163111803,
+      "expected": 1.0,
+      "unit": "ratio",
+      "absolute_error": 0.006088163111803047,
+      "absolute_tolerance": 0.02,
+      "basis": "B&F 2e (6.5.4), approximate zero-background correction"
+    },
+    "turn_200_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "cv_separation_200": {
+      "observed": 58.2,
+      "expected": 58.3,
+      "unit": "mV",
+      "absolute_error": 0.09999999999999432,
+      "absolute_tolerance": 0.35,
+      "basis": "B&F 2e Table 6.5.1, 298.15 K and n=1"
+    },
+    "turn_300_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "cv_separation_300": {
+      "observed": 57.59999999999999,
+      "expected": 57.8,
+      "unit": "mV",
+      "absolute_error": 0.20000000000000995,
+      "absolute_tolerance": 0.35,
+      "basis": "B&F 2e Table 6.5.1, 298.15 K and n=1"
+    },
+    "rc_current_at_tau": {
+      "observed": 0.001839397205860769,
+      "expected": 0.0018393972058572117,
+      "unit": "A",
+      "absolute_error": 3.55726732792494e-15,
+      "absolute_tolerance": 1e-11,
+      "basis": "B&F 2e (1.2.6), (1.3.6)"
+    },
+    "rc_charge_at_tau": {
+      "observed": 6.321205588278465e-07,
+      "expected": 6.321205588285578e-07,
+      "unit": "C",
+      "absolute_error": 7.112959174567987e-19,
+      "absolute_tolerance": 1e-14,
+      "basis": "B&F 2e (1.2.10), magnitude for a negative step"
+    },
+    "eis_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "eis_complex_residual": {
+      "observed": 2.864289338439558e-14,
+      "expected": 0.0,
+      "unit": "Ω",
+      "absolute_error": 2.864289338439558e-14,
+      "absolute_tolerance": 1e-10,
+      "basis": "B&F 2e (10.4.8–10), Rs + (Rct parallel Cd), no diffusion"
+    },
+    "eis_arc_radius": {
+      "observed": 2.1316282072803006e-14,
+      "expected": 0.0,
+      "unit": "Ω",
+      "absolute_error": 2.1316282072803006e-14,
+      "absolute_tolerance": 1e-10,
+      "basis": "B&F 2e (10.4.11), single RC arc"
+    },
+    "eis_sign_pair": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "Ω",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 1e-12,
+      "basis": "B&F 2e pp. 378, 384–385, signed imaginary vs plotted ordinate"
+    },
+    "gitt_failed_internal_checks": {
+      "observed": 0.0,
+      "expected": 0.0,
+      "unit": "count",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 0.0,
+      "basis": "CellField model diagnostics"
+    },
+    "gitt_ohmic": {
+      "observed": 20.0,
+      "expected": 20.0,
+      "unit": "mV",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 1e-09,
+      "basis": "B&F 2e (1.3.6), areal resistance times current density"
+    },
+    "gitt_recovery": {
+      "observed": 55.40978099174154,
+      "expected": 55.40978099174154,
+      "unit": "mV",
+      "absolute_error": 0.0,
+      "absolute_tolerance": 1e-08,
+      "basis": "CellField particle model, no double layer, voltage decomposition"
+    }
+  },
+  "inputs": {
+    "separator": {
+      "model": "separator",
+      "mode": "demo",
+      "params": {
+        "width": 60.0,
+        "d1": 7.0,
+        "d2": 9.0,
+        "dc": 2.0,
+        "e1": 0.4,
+        "e2": 0.55,
+        "ec": 0.62,
+        "tau1": 3.9,
+        "tau2": 2.5,
+        "tauc": 2.0,
+        "deficit": 0.0,
+        "sigma": 5.0,
+        "center": 0.48,
+        "salt": 1.0,
+        "kappa": 0.925,
+        "diff": 2.5e-10,
+        "tplus": 0.35,
+        "temp": 25.0,
+        "i0": 5.0,
+        "film": 1.0,
+        "current": 2.0,
+        "duration": 60.0,
+        "vm": 13.0,
+        "stiff": 0.6,
+        "preload": 0.2,
+        "comp": 0.035,
+        "ea": 0.0,
+        "heatcap": 300.0,
+        "htc": 12.0,
+        "nx": 12,
+        "nl": 3,
+        "steps": 24
+      },
+      "units": {
+        "width": "µm",
+        "d1": "µm",
+        "d2": "µm",
+        "dc": "µm",
+        "e1": "1",
+        "e2": "1",
+        "ec": "1",
+        "tau1": "1",
+        "tau2": "1",
+        "tauc": "1",
+        "deficit": "1",
+        "sigma": "µm",
+        "center": "1",
+        "salt": "mol/L",
+        "kappa": "S/m",
+        "diff": "m²/s",
+        "tplus": "1",
+        "temp": "°C",
+        "i0": "mA/cm²",
+        "film": "Ω·cm²",
+        "current": "mA/cm²",
+        "duration": "s",
+        "vm": "cm³/mol",
+        "stiff": "MPa/µm",
+        "preload": "MPa",
+        "comp": "1/MPa",
+        "ea": "kJ/mol",
+        "heatcap": "J/(m²·K)",
+        "htc": "W/(m²·K)",
+        "nx": "格",
+        "nl": "格",
+        "steps": "步"
+      }
+    },
+    "moving": {
+      "model": "moving",
+      "mode": "demo",
+      "params": {
+        "width": 60.0,
+        "d1": 7.0,
+        "d2": 9.0,
+        "dc": 2.0,
+        "e1": 0.4,
+        "e2": 0.55,
+        "ec": 0.62,
+        "tau1": 3.9,
+        "tau2": 2.5,
+        "tauc": 2.0,
+        "deficit": 0.0,
+        "sigma": 5.0,
+        "center": 0.48,
+        "salt": 1.0,
+        "kappa": 0.925,
+        "diff": 2.5e-10,
+        "tplus": 0.35,
+        "temp": 25.0,
+        "i0": 5.0,
+        "film": 1.0,
+        "current": 2.0,
+        "duration": 60.0,
+        "vm": 13.0,
+        "stiff": 0.6,
+        "preload": 0.2,
+        "ea": 0.0,
+        "heatcap": 300.0,
+        "htc": 12.0,
+        "nx": 12,
+        "nl": 3,
+        "steps": 24
+      },
+      "units": {
+        "width": "µm",
+        "d1": "µm",
+        "d2": "µm",
+        "dc": "µm",
+        "e1": "1",
+        "e2": "1",
+        "ec": "1",
+        "tau1": "1",
+        "tau2": "1",
+        "tauc": "1",
+        "deficit": "1",
+        "sigma": "µm",
+        "center": "1",
+        "salt": "mol/L",
+        "kappa": "S/m",
+        "diff": "m²/s",
+        "tplus": "1",
+        "temp": "°C",
+        "i0": "mA/cm²",
+        "film": "Ω·cm²",
+        "current": "mA/cm²",
+        "duration": "s",
+        "vm": "cm³/mol",
+        "stiff": "MPa/µm",
+        "preload": "MPa",
+        "ea": "kJ/mol",
+        "heatcap": "J/(m²·K)",
+        "htc": "W/(m²·K)",
+        "nx": "格",
+        "nl": "格",
+        "steps": "步"
+      }
+    },
+    "film": {
+      "D_m2_s": 1e-09,
+      "bulk_mol_m3": 1.0,
+      "thickness_m": 5e-05,
+      "n": 1
+    },
+    "planar": {
+      "D_m2_s": 1e-09,
+      "bulk_mol_m3": 1.0,
+      "end_s": 1.0,
+      "cells": 500,
+      "steps": 1000,
+      "cell_width_m": 6.324555320336758e-07,
+      "applied_mol_m2_s": 2.802495608198964e-05
+    },
+    "activation": {
+      "j_A_m2": 20.0,
+      "j0_A_m2": 50.0,
+      "alpha": 0.5,
+      "T_K": 298.15
+    },
+    "cv": {
+      "model": "cv",
+      "mode": "demo",
+      "params": {
+        "temperature_C": 25.0,
+        "formal_V": 0.2,
+        "scan_mV_s": 50.0,
+        "window_mV": 250.0,
+        "diffusion_m2_s": 1e-09,
+        "concentration_mM": 1.0,
+        "steps": 1000
+      },
+      "units": {
+        "temperature_C": "°C",
+        "formal_V": "V",
+        "scan_mV_s": "mV/s",
+        "window_mV": "mV",
+        "diffusion_m2_s": "m²/s",
+        "concentration_mM": "mmol/L",
+        "steps": "1"
+      }
+    },
+    "cv_fast": {
+      "model": "cv",
+      "mode": "demo",
+      "params": {
+        "temperature_C": 25.0,
+        "formal_V": 0.2,
+        "scan_mV_s": 200.0,
+        "window_mV": 250.0,
+        "diffusion_m2_s": 1e-09,
+        "concentration_mM": 1.0,
+        "steps": 1000
+      },
+      "units": {
+        "temperature_C": "°C",
+        "formal_V": "V",
+        "scan_mV_s": "mV/s",
+        "window_mV": "mV",
+        "diffusion_m2_s": "m²/s",
+        "concentration_mM": "mmol/L",
+        "steps": "1"
+      }
+    },
+    "turn_200": {
+      "model": "cv",
+      "mode": "demo",
+      "params": {
+        "temperature_C": 25.0,
+        "formal_V": 0.2,
+        "scan_mV_s": 50.0,
+        "window_mV": 200,
+        "diffusion_m2_s": 1e-09,
+        "concentration_mM": 1.0,
+        "steps": 4000
+      },
+      "units": {
+        "temperature_C": "°C",
+        "formal_V": "V",
+        "scan_mV_s": "mV/s",
+        "window_mV": "mV",
+        "diffusion_m2_s": "m²/s",
+        "concentration_mM": "mmol/L",
+        "steps": "1"
+      }
+    },
+    "turn_300": {
+      "model": "cv",
+      "mode": "demo",
+      "params": {
+        "temperature_C": 25.0,
+        "formal_V": 0.2,
+        "scan_mV_s": 50.0,
+        "window_mV": 300,
+        "diffusion_m2_s": 1e-09,
+        "concentration_mM": 1.0,
+        "steps": 4000
+      },
+      "units": {
+        "temperature_C": "°C",
+        "formal_V": "V",
+        "scan_mV_s": "mV/s",
+        "window_mV": "mV",
+        "diffusion_m2_s": "m²/s",
+        "concentration_mM": "mmol/L",
+        "steps": "1"
+      }
+    },
+    "step": {
+      "step_V": -0.05,
+      "Rs_ohm": 10.0,
+      "Cd_F": 2e-05
+    },
+    "eis": {
+      "model": "eis",
+      "mode": "demo",
+      "params": {
+        "rs_ohm": 10.0,
+        "rct_ohm": 100.0,
+        "rd_ohm": 0.0,
+        "tau_s": 12.0,
+        "cdl_mF": 0.02,
+        "fmin_Hz": 1.0,
+        "fmax_Hz": 1000000.0,
+        "points": 161
+      },
+      "units": {
+        "rs_ohm": "Ω",
+        "rct_ohm": "Ω",
+        "rd_ohm": "Ω",
+        "tau_s": "s",
+        "cdl_mF": "mF",
+        "fmin_Hz": "Hz",
+        "fmax_Hz": "Hz",
+        "points": "1"
+      }
+    },
+    "gitt": {
+      "model": "gitt",
+      "mode": "demo",
+      "params": {
+        "temperature_C": 25.0,
+        "radius_um": 1.5,
+        "diffusivity_25C": 1e-15,
+        "ea_diff_kJ_mol": 30.0,
+        "j0_25C": 20.0,
+        "ea_reaction_kJ_mol": 25.0,
+        "asr_25C": 10.0,
+        "ea_ohmic_kJ_mol": 15.0,
+        "capacity_mAh_cm2": 3.0,
+        "x0": 0.1,
+        "plateau_V": 3.42,
+        "ocv_slope_V": 0.08,
+        "mixing": 0.4,
+        "current_A_m2": 20.0,
+        "cutoff_V": 2.5,
+        "seconds": 300.0,
+        "nr": 60,
+        "modes": 160,
+        "samples": 120,
+        "rest_s": 900.0
+      },
+      "units": {
+        "temperature_C": "°C",
+        "radius_um": "μm",
+        "diffusivity_25C": "m²/s",
+        "ea_diff_kJ_mol": "kJ/mol",
+        "j0_25C": "A/m²",
+        "ea_reaction_kJ_mol": "kJ/mol",
+        "asr_25C": "Ω·cm²",
+        "ea_ohmic_kJ_mol": "kJ/mol",
+        "capacity_mAh_cm2": "mAh/cm²",
+        "x0": "1",
+        "plateau_V": "V",
+        "ocv_slope_V": "V",
+        "mixing": "1",
+        "current_A_m2": "A/m²",
+        "cutoff_V": "V",
+        "seconds": "s",
+        "nr": "1",
+        "modes": "1",
+        "samples": "1",
+        "rest_s": "s"
+      }
+    }
+  },
+  "sources": {
+    "B&F 2e": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley, 2001. ISBN 0-471-04372-9",
+    "IUPAC 09143": "https://goldbook.iupac.org/terms/view/09143"
+  },
+  "scope": "Numerical reference cases only. No measured data or cell validation."
+}
