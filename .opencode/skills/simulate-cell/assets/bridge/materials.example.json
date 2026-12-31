@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://materials.example.invalid/v1/materials",
+  "query_key": "sample_id",
+  "rows_path": ["data", "records"],
+  "sample_field": "sample_id",
+  "columns": {
+    "material": "material",
+    "property": "quantity",
+    "value": "measured_value",
+    "unit": "unit",
+    "conditions": "conditions",
+    "source": "citation"
+  }
+}
