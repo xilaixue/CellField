@@ -23,7 +23,8 @@ private/
 local/
 work/
 secrets/
-dbss.json
+materials.json
+*.internal.json
 *.local.json
 draft.json
 approved.json

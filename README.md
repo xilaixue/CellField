@@ -4,7 +4,7 @@
 
 Use natural language to plan a battery study, solve a numerical model in Python, and inspect the result in an existing OpenCode conversation. CellField includes 17 CPU models, an optional PyBaMM DFN example, 10 specialist agent definitions, and tools for parameter fitting and experimental design.
 
-[中文使用指南](先读我.md) · [模型和方程](.opencode/skills/simulate-cell/references/physics.md) · [验证记录](evidence/验收说明.md) · [API 与聊天集成](.opencode/skills/simulate-cell/references/integration.md)
+[中文使用指南](先读我.md) · [电化学教材对照](.opencode/skills/simulate-cell/references/electrochemistry.md) · [模型和方程](.opencode/skills/simulate-cell/references/physics.md) · [验证记录](evidence/验收说明.md) · [API 与聊天集成](.opencode/skills/simulate-cell/references/integration.md)
 
 ![Current distribution and interface height in an illustrative metal deposition run](examples/moving-result/summary.png)
 
@@ -64,6 +64,18 @@ The [main skill](.opencode/skills/simulate-cell/SKILL.md) asks the user to revie
 | How do geometry and discretization affect a result? | `voxel`, `poisson`, `phase` | [Geometry inputs](.opencode/skills/simulate-cell/references/bridge.md) |
 | How do lithium-ion side reactions behave during a shallow cycle? | `dfn` with PyBaMM | [Example result](examples/dfn-result/report.md) |
 
+## Electrochemical conventions
+
+Version 1.2 uses selected sections of Allen J. Bard and Larry R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, 2nd edition, Wiley (2001). [The equation map](.opencode/skills/simulate-cell/references/electrochemistry.md) lists pages, assumptions and model-specific limits across Chapters 1, 3, 5, 6, 8, 10 and 11.
+
+- **CV** preserves oxidation-positive current. Its example gives a raw peak magnitude ratio of 0.721 and a ratio of 1.000 after accounting for the decaying forward current. Chapter 6 uses the cathodic-positive convention. Keep the two measurements distinct.
+- **EIS** exports signed Im(Z) for fitting and −Im(Z) for plotting. Chapter 10 uses the anodic-positive convention. A maximum at the edge of a frequency window is flagged.
+- **GITT** reports ohmic, kinetic and diffusion contributions to voltage recovery under the stated particle model.
+
+Run `python cf.py fundamentals` for [36 recorded checks](evidence/fundamentals.json), including eight groups of model diagnostics. These checks use synthetic inputs. The textbook itself is not distributed.
+
+**Upgrade note** — For remote parameter imports, use `bridge materials` and the `CELLFIELD_MATERIALS_` environment variables. Rebuild the mapping outside the repository following [the adapter guide](.opencode/skills/simulate-cell/references/bridge.md). Regenerate study approvals after a version change.
+
 ## Reproduce the checks
 
 Run the following from the project root with the virtual environment activated.
@@ -73,9 +85,10 @@ cd .opencode/skills/simulate-cell/scripts
 python -m unittest discover -s tests -v
 cd ../../../..
 python cf.py suite --refine --formats html,csv,report --out suite-01
+python cf.py fundamentals
 python cf.py verify
 ```
 
-The v1.1.0 validation record has 40 software tests with optional dependencies installed. The base environment skips the optional STEP test. The separate verification command returns 3 because one of 21 checks misses its predefined tolerance. The 240 × 400 finite-volume solution gives 18.254247 °C at the probe. The [published COMSOL benchmark](https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.heat_convection_2d/heat_convection_2d.html) reports 18.265 °C on a different mesh. The 0.010753 K difference exceeds the 0.010 K threshold. See [the full record](evidence/验收说明.md).
+The v1.2.0 validation record has 53 software tests with optional dependencies installed. The base environment skips the optional STEP test. The separate verification command returns 3 because one of 21 checks misses its predefined tolerance. The 240 × 400 finite-volume solution gives 18.254247 °C at the probe. The [published COMSOL benchmark](https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.heat_convection_2d/heat_convection_2d.html) reports 18.265 °C on a different mesh. The 0.010753 K difference exceeds the 0.010 K threshold. See [the full record](evidence/验收说明.md).
 
 The bundled examples use illustrative or published inputs. Physical predictions require matched experimental validation. The moving-interface approximation assumes a continuous surface and small compression. It cannot predict dendrite branching, penetration, short-circuit onset, or cell lifetime.
