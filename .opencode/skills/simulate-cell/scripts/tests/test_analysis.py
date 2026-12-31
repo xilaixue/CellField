@@ -29,6 +29,16 @@ class Inversion(unittest.TestCase):
         self.assertLess(r["holdout"]["rmse"], 1.e-9)
         self.assertEqual(r["local_rank"], 3)
 
+    def test_eis_rejects_unsigned_imaginary(self):
+        data = observations("eis")
+        for row in data:
+            row["Zim_ohm"] = -float(row["Zim_ohm"])
+        with self.assertRaisesRegex(ValueError, "负虚部"):
+            fit("eis", data, settings("eis"))
+        data = observations("eis")
+        data[0]["Zim_ohm"] = 1e-6
+        self.assertEqual(fit("eis", data, settings("eis"))["status"], "needs_review")
+
     def test_independence(self):
         self.assertRaises(ValueError, fit, "eis", observations("eis"), settings("eis"), observations("eis"))
         data = observations("eis_holdout")

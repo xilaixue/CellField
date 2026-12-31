@@ -67,27 +67,27 @@ class Cases(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.rows_from_file(p)
 
-    def test_dbss_restrictions_and_fixture(self):
-        cfg=b.ASSETS/'dbss.example.json'
+    def test_materials_restrictions_and_fixture(self):
+        cfg=b.ASSETS/'materials.example.json'
         keys=json.loads(cfg.read_text())['columns']
         r={v:self.rows[0][k] for k,v in keys.items()}
-        r['cell_no']='A42'
+        r['sample_id']='A42'
         def respond(row):
             fh=io.BytesIO(json.dumps({'data':{'records':[row]}}).encode())
             fh.status=200
             return fh
-        with patch.dict(os.environ, {'CELLFIELD_DBSS_ALLOWED':'','CELLFIELD_DBSS_TOKEN':'test'}), \
+        with patch.dict(os.environ, {'CELLFIELD_MATERIALS_ALLOWED':'','CELLFIELD_MATERIALS_TOKEN':'test'}), \
              patch.object(m.request,'build_opener') as builder:
             with self.assertRaises(ValueError):
-                m.dbss(cfg,'A42')
+                m.materials(cfg,'A42')
             builder.assert_not_called()
-            os.environ['CELLFIELD_DBSS_ALLOWED']='dbss.example.invalid:443'
+            os.environ['CELLFIELD_MATERIALS_ALLOWED']='materials.example.invalid:443'
             builder.return_value.open.return_value=respond(r)
-            self.assertEqual(m.dbss(cfg,'A42')[0], self.rows[:1])
+            self.assertEqual(m.materials(cfg,'A42')[0], self.rows[:1])
             self.assertEqual(builder.return_value.open.call_args[0][0].method,'GET')
             builder.return_value.open.return_value=respond(r)
             with self.assertRaises(ValueError):
-                m.dbss(cfg,'A43')
+                m.materials(cfg,'A43')
 
     @unittest.skipUnless(importlib.util.find_spec('pypdf'),'pdf extra')
     def test_pdf(self):
