@@ -1,6 +1,6 @@
 # 材料、数据库和几何入口
 
-以下命令从解压根目录执行，示例路径使用正斜线。独立嵌入另一个项目时，将 python cf.py 改成部署环境的 Python 和 Skill 下 scripts/sim.py 的完整路径。所有公司操作仅在获准访问的内网目录执行。
+以下命令从解压根目录执行，示例路径使用正斜线。独立嵌入另一个项目时，将 python cf.py 改成部署环境的 Python 和 Skill 下 scripts/sim.py 的完整路径。所有数据操作仅在获准访问的内网目录执行。
 
 ## 材料审批
 
@@ -26,12 +26,14 @@ python cf.py material draft.json --db materials.db --id 1 --key e2 --out draft-v
 
 PDF 只从指定页的文本层检索数值与单位候选，输出上下文与文档摘要，暂不支持扫描件 OCR。先对照原图表与温度、压力、浓度再录入。不要把 OCR 结果、图像阈值或同名材料自动当成实测值。公开材料模板采用 [Landesfeind 等表 II](https://doi.org/10.1149/2.1141607jes)，文献换算复核并未验证沉积机理。
 
-## DBSS 内网取参
+## 从授权的材料数据服务取参
 
-1. 将 assets/bridge/dbss.example.json 复制到由后端维护的只读配置目录。模板是假域名。替换 endpoint、query_key、rows_path、sample_field 和六列映射。后端若返回横表，先由受控适配层转成长表。不得让对话模型自定 URL、凭据或 SQL。
-2. 后端为每个会话执行原有样品及项目授权。由进程环境提供 CELLFIELD_DBSS_ALLOWED（主机名:端口，多项以半角逗号分隔）、CELLFIELD_DBSS_TOKEN（最小权限 Bearer）和可选 CELLFIELD_DBSS_CA（内网 CA 文件）。只发 HTTPS GET，不跟随重定向。默认无网络请求。
-3. 命令为 python cf.py bridge dbss --config dbss.internal.json --sample CELL_ID --db materials.db。样品编号必须逐字吻合，缺失、歧义或零结果时要求工程师核对文件名、临时号、平行样、单位与版本。匹配失败不猜测、不回写。接口只导入参数，不直接原样拉取海量曲线。曲线对标使用已授权的标准化导出。
-4. 网页上的用户电脑路径不同于服务器路径。先用公司现有上传、NAS/OBS 授权下载或受控挂载，传给作业的应是本次用户有权限访问的服务器工作副本。不要开启读取任意绝对路径的公网接口。
+v1.2 使用通用 `materials` 子命令和 `CELLFIELD_MATERIALS_` 环境变量前缀。升级时请在仓库外重建映射，更新后端调用、样品编号字段及凭据注入。旧的专用子命令和环境变量已停用。示例只描述接口格式，不对应任何实际服务。
+
+1. 将 assets/bridge/materials.example.json 复制到由后端维护的只读配置目录。模板是假域名。替换 endpoint、query_key、rows_path、sample_field 和六列映射。后端若返回横表，先由受控适配层转成长表。不得让对话模型自定 URL、凭据或 SQL。
+2. 后端为每个会话执行原有样品及项目授权。由进程环境提供 CELLFIELD_MATERIALS_ALLOWED（主机名:端口，多项以半角逗号分隔）、CELLFIELD_MATERIALS_TOKEN（最小权限 Bearer）和可选 CELLFIELD_MATERIALS_CA（内网 CA 文件）。只发 HTTPS GET，不跟随重定向。默认无网络请求。
+3. 命令为 python cf.py bridge materials --config materials.internal.json --sample SAMPLE_ID --db materials.db。样品编号必须逐字吻合，缺失、歧义或零结果时要求工程师核对文件名、临时号、平行样、单位与版本。匹配失败不猜测、不回写。接口只导入参数，不直接原样拉取海量曲线。曲线对标使用已授权的标准化导出。
+4. 网页上的用户电脑路径不同于服务器路径。先用现有上传、文件服务 授权下载或受控挂载，传给作业的应是本次用户有权限访问的服务器工作副本。不要开启读取任意绝对路径的公网接口。
 
 ## 图像和 CAD
 

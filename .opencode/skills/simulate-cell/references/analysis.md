@@ -4,6 +4,8 @@
 
 ## 反演
 
+先读 [电化学方法与数值复核](electrochemistry.md)。阻抗正向模型给出两列虚部，拟合取 `Im(Z) (Ω)`，禁止直接复制 Nyquist 负虚部。单弧训练集没有负虚部时程序停止，部分数据落在感抗侧时保留全部数据并要求复核。GITT 反演不使用整段脉冲和静置曲线。先确认短时平板近似成立，并排除电容与动力学瞬态。
+
 ~~~sh
 python cf.py analyze fit eis CAL/eis.csv CAL/eis.json --holdout CAL/eis_holdout.csv --out fitted.json
 python cf.py analyze compare CAL/prediction.csv CAL/reference.csv CAL/compare.json --out deviation.json

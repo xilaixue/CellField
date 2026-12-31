@@ -1,12 +1,12 @@
-# 公司网页与 Agent 接入
+# 宿主网页与 Agent 接入
 
 ## 部署结构
 
-建议每用户或项目一个隔离作业目录，OpenCode、受控 Python 工具和本地 API 在同一台计算节点。工作台只监听 127.0.0.1，默认端口 8765。公司页面通过已有后端同源反代嵌入，或用 API 返回的数据自行绘图。建议后台作业队列调度多个 CPU 进程，按用户授权转发工件。未内置生产级账号、队列、集群调度、GPU 内核、单点登录或反向代理。不要把本地端口直接暴露给用户网络。
+建议每用户或项目一个隔离作业目录，OpenCode、受控 Python 工具和本地 API 在同一台计算节点。工作台只监听 127.0.0.1，默认端口 8765。宿主页面通过已有后端同源反代嵌入，或用 API 返回的数据自行绘图。建议后台作业队列调度多个 CPU 进程，按用户授权转发工件。未内置生产级账号、队列、集群调度、GPU 内核、单点登录或反向代理。不要把本地端口直接暴露给用户网络。
 
 - 命令 python cf.py serve --port 8765 --out work/user-001。HTTP 同步求解，有两个并发槽，300 秒后中止，超大任务应走离线 CLI。停止服务按 Ctrl+C。CLI 使用 CELLFIELD_THREADS 控制 BLAS 线程，默认 1，独立案例优先分进程。
 - 后端把站点根路径映射至内网子路径，例如 /sim/，保留末尾斜杠。重写上游 Host 为 127.0.0.1:8765。对外接入时设置随机 CELLFIELD_WEB_KEY，网关校验登录、项目权限和来源后，在发向上游的请求中设置同值 X-CellField-Key。浏览器 JS 不持有服务密钥，网关必须移除用户自带同名头。仅授权同源 iframe。上游无用户会话隔离，务必由后端维护 用户 → 作业 → 文件 权限关系，校验下载，设保留期限和资源配额。
-- 默认本地工作台无共享口令。设了网关密钥时应通过网关访问。UI 首页只自动运行隔离的 separator 合成示例，不读取本地材料、DBSS 或模型服务。模板和论文不能自动触发代码或设备指令。
+- 默认本地工作台无共享口令。设了网关密钥时应通过网关访问。UI 首页只自动运行隔离的 separator 合成示例，不读取本地材料、材料数据服务或模型服务。模板和论文不能自动触发代码或设备指令。
 - 模型本体由 Python 求解，模型结果不是大模型猜测。实际装入 OpenCode 的技能路径是 .opencode/skills/simulate-cell/SKILL.md。十个子任务在 .opencode/agents/cf-*.md。新环境用 opencode debug skill 与 opencode agent list 核查。按宿主版本及企业策略配置子任务、只读权限与可用工具。Markdown 中的只读约定不能代替宿主的权限策略。
 - [OpenCode Skills](https://opencode.ai/docs/skills/) 与 [Agents](https://opencode.ai/docs/agents/)。
 
@@ -25,11 +25,11 @@
 - /solve 未确认或非法输入返回 422，忙返回 429。成功的 HTTP 响应仍需检查 result.checks 各项布尔值，禁止将状态码当成物理验收。输出保留单独的 project、result、manifest。
 - 人工审核页面展示项目所有输入、来源、边界及摘要。只有用户明确点击确认才将返回的 digest 赋给原 config.approval 后提交。摘要仅用于绑定输入，后端应另记用户名与审批时间。工程数据变化后重新确认，不得由模型自行放行。
 - result.fields 为二维矩阵，配套 x、y 及坐标标签。若含 xedges、yedges，应按非均匀网格绘制。frames 为时序场，volume 为 z,y,x 体场。series 与 history 独立，第一列为自变量。自研前端用 summary.png 展示静态结果，或打开 viewer.html 查看场图和曲线。
-- 发行包 examples/client.py 可在本地服务启动后测试接口。公司服务接入前，先让零权限账号尝试跨项目读取并确认拒绝，避免把文件标识当作授权。
+- 发行包 examples/client.py 可在本地服务启动后测试接口。远程服务接入前，先让零权限账号尝试跨项目读取并确认拒绝，避免把文件标识当作授权。
 
 ## 将结果放入现有聊天消息
 
-前端只需提供一个现有消息容器。模型将问题转成已注册的模型名与字段，由后端校验。支持 [OpenCode 自定义命令](https://opencode.ai/docs/commands/) 的宿主可使用 .opencode/commands/cell-sim.md。没有斜杠命令的网页可以按普通自然语言请求路由到 simulate-cell。后端是否实际启用工具与子任务，需在公司环境确认。
+前端只需提供一个现有消息容器。模型将问题转成已注册的模型名与字段，由后端校验。支持 [OpenCode 自定义命令](https://opencode.ai/docs/commands/) 的宿主可使用 .opencode/commands/cell-sim.md。没有斜杠命令的网页可以按普通自然语言请求路由到 simulate-cell。后端是否实际启用工具与子任务，需在部署环境确认。
 
 - **CLI** 在单用户隔离的工作目录调用 `python cf.py chat --project study.json --formats png,csv,html`。无需启动 Web 服务。仅用户明确要求示范时用 `python cf.py chat --demo moving --refine`。用参数列表启动进程，禁止将自然语言拼接成 shell。解析 stdout JSON 以及退出状态。2 可能表示待输入，也可能表示执行错误，先检查 schema 和 stderr。
 - **HTTP** 后端调用 POST /api/v1/chat。用 `{"config":{"mode":"study","model":"moving","params":{}}}` 可检查缺项。演示必须有完整示例参数并显式传 explicit_demo=true。返回中不带服务器路径。不要把本机路径或密钥发给浏览器。仅允许项目成员下载经授权的工件。
@@ -50,7 +50,7 @@ mountCellField(messageNode, packet, getFileUrl)
 python cf.py team run-001 --question "哪些证据还不能区分局部贫液与接触不足？"
 ~~~
 
-无 --approve-payload 时只生成预览，无任何模型请求。服务管理员通过环境变量配置 CELLFIELD_LLM_URL（内网 HTTPS 地址，末尾 /chat/completions）、CELLFIELD_LLM_ALLOWED（host:port 白名单）、CELLFIELD_LLM_MODEL、CELLFIELD_LLM_TOKEN，可选 CELLFIELD_LLM_CA。禁止传到外部模型。先审查预览中的公司信息、来源、目标与授权。若现有宿主已并行完成，无需二次传输。
+无 --approve-payload 时只生成预览，无任何模型请求。服务管理员通过环境变量配置 CELLFIELD_LLM_URL（内网 HTTPS 地址，末尾 /chat/completions）、CELLFIELD_LLM_ALLOWED（host:port 白名单）、CELLFIELD_LLM_MODEL、CELLFIELD_LLM_TOKEN，可选 CELLFIELD_LLM_CA。禁止传到外部模型。先审查预览中的敏感信息、来源、目标与授权。若现有宿主已并行完成，无需二次传输。
 
 确认后对同一问题使用 --approve-payload 摘要 --out opinions.json。第一组四角色，第二组五角色，最后科研评审，默认并发 5。独立验证员不接收前面角色的判断。仅发送预览显示的输入和汇总指标，不发送原始图片、三维掩膜或完整场。返回供工程师复核的意见，不会自行求解新工程、执行模型输出的命令或操作数据库。若网关不兼容，保留本机数值结果并明确说明未获得模型评审。
 
