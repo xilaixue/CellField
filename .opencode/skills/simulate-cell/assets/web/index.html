@@ -29,7 +29,7 @@
 <article id="inspect"><div><h3>全部指标</h3><table id="more"></table><details><summary>数值检查</summary><table id="checks"></table><div id="reftext" class="note"></div></details></div><div><h3>适用范围</h3><ul id="limits"></ul><div class="sub">输入摘要</div><div id="digest"></div></div></article>
 <article id="exports"><h3>计算文件</h3><div class="links" id="files"></div></article></div>
 <article id="empty"><h3>核对模型与输入</h3><p>研究工程需要每项数值和来源。求解前请核对边界、物性、网格与实验工况。修改后原有的确认会失效。</p><div id="design"></div><p class="note">输入摘要仅用于绑定当前版本。重新打开研究工程后请再次核对。</p></article></main></div>
-<div id="how" class="minor">CellField 1.1　·　计算结果用于科研筛选。模型自检无法替代实测验证或安全评估。</div>
+<div id="how" class="minor">CellField 1.2　·　计算结果用于科研筛选。模型自检无法替代实测验证或安全评估。</div>
 <script>
 'use strict';
 const EMBED=/*EMBED*/null;
@@ -115,7 +115,7 @@ function chooseAxis(pref){let t=r.history&&K(r.history).includes($('axis').value
 function show(data){
  stop();r=data.result;job=data.job;$('empty').hidden=true;$('results').hidden=false;$('state').textContent=Object.values(r.checks).every(Boolean)?'✓  模型自检通过':'⚠  有检查未通过';$('state').className='state'+(Object.values(r.checks).every(Boolean)?'':' bad');
  $('metrics').innerHTML=E(r.metrics).slice(0,4).map(([k,v])=>'<div class="metric"><span>'+esc(k)+'</span><strong>'+num(v,6)+'</strong></div>').join('');
- $('notice').textContent=(r.mode==='demo'?'示例参数仅用于核对计算方法。':'研究工程已确认输入。')+'尚未用公司实验数据验证。'+(r.skipped||[]).join(' ')+(r.model==='conduction'?' 独立公共对标中，相对 COMSOL 的温差为 0.010753 K，超出 0.01 K 预设线。':'');
+ $('notice').textContent=(r.mode==='demo'?'示例参数仅用于核对计算方法。':'研究工程已确认输入。')+'尚未用独立实验数据验证。'+(r.skipped||[]).join(' ')+(r.model==='conduction'?' 独立公共对标中，相对 COMSOL 的温差为 0.010753 K，超出 0.01 K 预设线。':'');
  $('spatial').hidden=!r.fields; $('fieldTitle').textContent=r.volume?'三维体场 · 截面':'场分布';
  if(r.fields){$('field').innerHTML=opt(r.fields);if(r.model==='moving')$('field').value=r.frames.label;setupFrames();seg(false)}
  $('axis').innerHTML=opt({...r.series,...(r.history||{})});let alt=['cv','eis'].includes(r.model);$('axis').value=K(r.series)[alt?1:0];chooseAxis(K(r.series)[alt?2:1]);
