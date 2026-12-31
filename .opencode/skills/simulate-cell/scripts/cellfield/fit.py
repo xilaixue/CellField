@@ -106,6 +106,8 @@ def fit(kind, rows, settings, holdout=None):
         return a[:, :xdim], a[:, xdim:]
 
     x, y = xy(rows)
+    if kind == "eis" and np.all(y[:, 1] >= 0):
+        raise ValueError("此单弧模型要求有符号 Im(Z)。训练集无负虚部，请核对是否导入了 −Im(Z)、感抗数据或无可辨识电容的谱，禁止自动翻转。")
     if len(x) < len(names)+2:
         raise ValueError("训练数据至少应比未知数多两行")
     if holdout is not None:
@@ -165,6 +167,9 @@ def fit(kind, rows, settings, holdout=None):
     if kind == "eis":
         peak = 1/(2*np.pi*p["Rct_ohm"]*p["C_F"])
         diagnostics["arc_peak_Hz"] = peak
+        diagnostics["input_imaginary_convention"] = "Im(Z)"
+        if np.any(y[:, 1] > 0) or (holdout is not None and np.any(yh[:, 1] > 0)):
+            warnings.append("检测到正虚部，需复核符号、噪声和感抗。单弧 RC 无法解释感抗支路")
         if not x.min() < peak < x.max():
             warnings.append("训练频率未跨越拟合弧顶")
     if kind == "discharge" and len(np.unique(x[:, 0])) < 2:

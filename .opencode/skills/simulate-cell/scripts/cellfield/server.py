@@ -1,4 +1,4 @@
-"""Local single-project adapter. Publish only behind the company's access-controlled gateway."""
+"""Local single-project adapter. Publish only behind an access-controlled gateway."""
 import json, os, sys, tempfile, subprocess, threading, secrets, mimetypes, re, webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer

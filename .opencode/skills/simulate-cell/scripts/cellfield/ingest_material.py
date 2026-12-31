@@ -163,15 +163,15 @@ def registry(db, mode, *, rows=None, origin=None, ids=None, reviewer=None, unit=
 
 class _NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
-        raise ValueError('DBSS 接口禁止重定向')
+        raise ValueError('材料数据接口禁止重定向')
 
 
-def dbss(config, sample):
+def materials(config, sample):
     """An administrator fixes endpoint and mapping outside model prompts."""
     cfg = json.loads(Path(config).read_text('utf-8-sig'), object_pairs_hook=_unique)
     endpoint = cfg['endpoint']
     u = url.urlsplit(endpoint)
-    allowed = {x.strip().lower() for x in os.environ.get('CELLFIELD_DBSS_ALLOWED', '').split(',') if x.strip()}
+    allowed = {x.strip().lower() for x in os.environ.get('CELLFIELD_MATERIALS_ALLOWED', '').split(',') if x.strip()}
     if (u.scheme != 'https' or not u.hostname or not u.path.startswith('/') or u.username is not None
             or u.password is not None or u.query or u.fragment or '\\' in endpoint
             or re.search(r'[\x00-\x20]', endpoint) or not re.fullmatch(r'[A-Za-z0-9.-]+', u.hostname)
@@ -179,22 +179,22 @@ def dbss(config, sample):
         raise ValueError('需 IT 预设白名单 host:port 及固定 HTTPS 只读路径')
     fields = cfg['columns']
     if set(fields) != set(COLUMNS) or len(set(fields.values())) != len(COLUMNS):
-        raise ValueError('DBSS 六列映射必须一一对应')
-    token = text(os.environ.get('CELLFIELD_DBSS_TOKEN'), 'CELLFIELD_DBSS_TOKEN')
+        raise ValueError('材料数据服务的六列映射必须一一对应')
+    token = text(os.environ.get('CELLFIELD_MATERIALS_TOKEN'), 'CELLFIELD_MATERIALS_TOKEN')
     sample = text(sample, 'sample')
     query = url.urlencode({text(cfg['query_key'], 'query_key'): sample})
     req = request.Request(endpoint + '?' + query, method='GET',
                           headers={'Accept': 'application/json', 'Authorization': 'Bearer ' + token})
     try:
-        # Bypass implicit proxy and redirect handlers; verify TLS with the company trust store.
-        ctx = ssl.create_default_context(cafile=os.environ.get('CELLFIELD_DBSS_CA') or None)
+        # Disable implicit proxying and redirects. Verify TLS with the configured trust store.
+        ctx = ssl.create_default_context(cafile=os.environ.get('CELLFIELD_MATERIALS_CA') or None)
         op = request.build_opener(request.ProxyHandler({}), _NoRedirect(), request.HTTPSHandler(context=ctx))
         with op.open(req, timeout=15) as response:
             if response.status != 200:
-                raise ValueError('DBSS HTTP 错误')
+                raise ValueError('材料数据服务 HTTP 错误')
             raw = response.read(LIMIT+1)
     except Exception:
-        raise ValueError('DBSS 只读请求失败。请在内网检查授权、证书与接口，禁止在对话中填写密钥') from None
+        raise ValueError('材料数据服务的只读请求失败。请在内网检查授权、证书与接口，禁止在对话中填写密钥') from None
     if len(raw) > LIMIT:
         raise ValueError('请缩小查询范围')
     data = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_unique)
@@ -205,9 +205,9 @@ def dbss(config, sample):
     rows = []
     for r in data:
         if r[cfg['sample_field']] != sample:
-            raise ValueError('DBSS 返回样品编号不一致，已停止')
+            raise ValueError('材料数据服务返回的样品编号不一致，已停止')
         rows.append(record({k: r[v] for k, v in fields.items()}))
-    return rows, 'dbss:' + sample[:200] + '@' + sha256(raw).hexdigest()
+    return rows, 'materials:' + sample[:200] + '@' + sha256(raw).hexdigest()
 
 
 # Candidate strings only. Do not silently join split exponents, reinterpret ranges, or infer units.

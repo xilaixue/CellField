@@ -14,7 +14,7 @@ from importlib.util import find_spec
 if find_spec("pybamm") is not None:
     from .dfn import MODELS as PB
     MODELS.update(PB)
-VERSION='1.1.0'
+VERSION='1.2.0'
 ROOT=Path(__file__).resolve().parents[2]
 
 def normal(obj):

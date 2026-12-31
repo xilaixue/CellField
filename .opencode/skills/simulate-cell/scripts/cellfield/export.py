@@ -210,7 +210,7 @@ def export(root,c,r,formats):
     files=[f for f in (ROOT/'scripts').rglob('*.py') if '__pycache__' not in f.parts]
     if 'source' in formats:
         with zipfile.ZipFile(root/'source.zip','w',zipfile.ZIP_DEFLATED) as z:
-            for f in files+[ROOT/'assets/web/index.html',ROOT/'assets/bridge/public.csv',ROOT/'assets/bridge/dbss.example.json']+[ROOT/'assets/calibration'/a for a in ['separator_design.json', 'observed.csv', 'gitt.json', 'jansen.json', 'prediction.csv', 'eis_holdout.csv', 'thermal.json', 'compare.json', 'eis.json', 'discharge.json', 'design.json', 'profile.json', 'eis.csv', 'reference.csv']]+[ROOT/'requirements.txt']:
+            for f in files+[ROOT/'assets/web/index.html',ROOT/'assets/bridge/public.csv',ROOT/'assets/bridge/materials.example.json',ROOT/'references/electrochemistry.md']+[ROOT/'assets/calibration'/a for a in ['separator_design.json', 'observed.csv', 'gitt.json', 'jansen.json', 'prediction.csv', 'eis_holdout.csv', 'thermal.json', 'compare.json', 'eis.json', 'discharge.json', 'design.json', 'profile.json', 'eis.csv', 'reference.csv']]+[ROOT/'requirements.txt']:
                 if f.exists() and not f.is_symlink():z.write(f,f.relative_to(ROOT).as_posix())
     (root/'result.json').write_text(dumps(r),'utf-8')
     if 'html' in formats:(root/'viewer.html').write_text(viewer({'config':c,'result':r,'models':{c['model']:catalog()[c['model']]}}),'utf-8')

@@ -27,7 +27,7 @@ def solve(p):
        metrics={'终点电压 (V)':voltage[-1],'终点 SEI 容量损失 (mAh)':sei[-1],'峰值温度 (°C)':temp.max(),'终点死锂 (mol/m³)':dead[-1]},
        checks={'完成规定时间':bool(abs(t[-1]-(2*s+p['rest'])*p['cycles'])<1e-4),'平均浓度正值':bool(salt.min()>0),
            'SEI 净增长':bool(sei[-1]>=sei[0]-1e-8),'死锂非负（含容差）':bool(dead.min()>=-1e-6)},
-       limits=['固定 PyBaMM 25.10.2 的 OKane2022 锂离子参数集，含 SEI、部分可逆镀锂及孔隙演化。','宿主负极镀锂与锂金属负极有别。只能复现公开参数浅循环，未校准长期寿命或公司材料。'])
+       limits=['固定 PyBaMM 25.10.2 的 OKane2022 锂离子参数集，含 SEI、部分可逆镀锂及孔隙演化。','宿主负极镀锂与锂金属负极有别。只能复现公开参数浅循环，未校准长期寿命或实际材料。'])
 MODELS={'dfn':dict(title='DFN 电热与副反应',scope='可选 PyBaMM 扩展 · OKane2022 锂离子电池浅循环。',solve=solve,params={
 'temperature':['电芯初温与环境温度','°C',25.,0,45],'rate':['充放电倍率','C',.5,.1,1.],
 'seconds':['单向时长','s',360,60,1800],'rest':['放电后静置','s',60,10,3600],'cycles':['循环数','次',1,1,20]})}

@@ -26,7 +26,7 @@ def literature_check():
 def parser():
     p=argparse.ArgumentParser(description='CellField • 离线数据与几何入口')
     sub=p.add_subparsers(dest='action',required=True)
-    for action in ('import','manual','dbss','history','review','get'):
+    for action in ('import','manual','materials','history','review','get'):
         s=sub.add_parser(action)
         s.add_argument('--db',required=True,help='本地专用 SQLite 文件')
         if action=='import':
@@ -35,7 +35,7 @@ def parser():
         if action=='manual':
             for field in m.COLUMNS:
                 s.add_argument('--'+field,required=True)
-        if action=='dbss':
+        if action=='materials':
             s.add_argument('--config',required=True)
             s.add_argument('--sample',required=True)
         if action=='review':
@@ -94,11 +94,11 @@ def dispatch(a):
         return m.extract_pdf(a.file,a.pages)
     if op=='literature':
         return literature_check()
-    if op in ('import','manual','dbss'):
+    if op in ('import','manual','materials'):
         if op=='import':
             rows,origin=m.rows_from_file(a.file,a.sheet)
-        elif op=='dbss':
-            rows,origin=m.dbss(a.config,a.sample)
+        elif op=='materials':
+            rows,origin=m.materials(a.config,a.sample)
         else:
             rows,origin=[{k:getattr(a,k) for k in m.COLUMNS}],'manual'
         return m.registry(a.db,'stage',rows=rows,origin=origin)
@@ -134,7 +134,7 @@ def main(argv=None):
         return 0
     except Exception as exc:
         # External data should never leak credentials; keep failures local.
-        err = str(exc) if a.action!='dbss' else '请核对 DBSS 授权、证书、白名单、字段映射及样品编号，未导入'
+        err = str(exc) if a.action!='materials' else '请核对材料数据服务的授权、证书、白名单、字段映射及样品编号，未导入'
         print(json.dumps({'error':type(exc).__name__,'detail':err},ensure_ascii=False),file=sys.stderr)
         return 2
 
