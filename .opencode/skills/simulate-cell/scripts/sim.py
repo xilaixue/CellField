@@ -24,7 +24,7 @@ def main(argv):
     from cellfield.export import export,FORMATS
     p=argparse.ArgumentParser(description='CellField • 离线多物理场仿真')
     sub=p.add_subparsers(dest='cmd',required=True)
-    for act in ('doctor','bridge','analyze','team','chat','models','template','check','approve','solve','demo','verify','serve','attach-map','attach-volume','material','suite'):
+    for act in ('doctor','bridge','analyze','team','chat','models','template','check','approve','solve','demo','verify','fundamentals','serve','attach-map','attach-volume','material','suite'):
         s=sub.add_parser(act)
         if act in ('template','demo'):s.add_argument('model',choices=list(MODELS))
         if act=='template':s.add_argument('--demo',action='store_true')
@@ -53,6 +53,10 @@ def main(argv):
         return serve(a.port,Path(a.out or 'cellfield-runs').resolve(),a.open)
     if a.cmd=='models':return emit(catalog())
     if a.cmd=='template':return emit(template(a.model,a.demo))
+    if a.cmd=='fundamentals':
+        from cellfield.fundamentals import evaluate
+        result=evaluate()
+        return emit(result,0 if all(result['checks'].values()) else 3)
     if a.cmd=='verify':
         from cellfield.benchmarks import verify
         v=verify()

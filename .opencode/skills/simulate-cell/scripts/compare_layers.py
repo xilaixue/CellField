@@ -1,4 +1,4 @@
-"""Equal total thickness 18 µm. Synthetic conditions only. No DBSS reads, no writeback."""
+"""Equal total thickness 18 µm. Synthetic conditions only. No external reads or writeback."""
 import csv,sys,os
 from pathlib import Path
 for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):
