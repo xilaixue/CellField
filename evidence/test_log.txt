@@ -51,8 +51,23 @@ test_finite_diffusion_is_not_semi_infinite_at_dc (test_fundamentals.Electrochemi
 test_planar_limits (test_fundamentals.ElectrochemicalReferences.test_planar_limits) ... ok
 test_pulse_interrupt_without_ohmic_resistance (test_fundamentals.ElectrochemicalReferences.test_pulse_interrupt_without_ohmic_resistance) ... ok
 test_reference_values (test_fundamentals.ElectrochemicalReferences.test_reference_values) ... ok
+test_air_by_observable (test_regimes.Regimes.test_air_by_observable) ... ok
+test_chat_and_cli (test_regimes.Regimes.test_chat_and_cli) ... ok
+test_inputs_fail_closed (test_regimes.Regimes.test_inputs_fail_closed) ... ok
+test_interval_and_flow_rate (test_regimes.Regimes.test_interval_and_flow_rate) ... ok
+test_multiple_physics (test_regimes.Regimes.test_multiple_physics) ... ok
+test_nonpipe_rules (test_regimes.Regimes.test_nonpipe_rules) ... ok
+test_porous_does_not_use_pipe_thresholds (test_regimes.Regimes.test_porous_does_not_use_pipe_thresholds) ... ok
+test_pressure_approval_binding (test_regimes.Regimes.test_pressure_approval_binding) ... ok
+test_pressure_laws (test_regimes.Regimes.test_pressure_laws) ... ok
+test_ranking_needs_user_tolerance (test_regimes.Regimes.test_ranking_needs_user_tolerance) ... ok
+test_real_wetting_blocks_bad_assumptions (test_regimes.Regimes.test_real_wetting_blocks_bad_assumptions) ... ok
+test_regime_boundaries (test_regimes.Regimes.test_regime_boundaries) ... ok
+test_review_and_mixed_phases (test_regimes.Regimes.test_review_and_mixed_phases) ... ok
+test_separate_error_gates (test_regimes.Regimes.test_separate_error_gates) ... ok
+test_unsteady_and_unknown_driving (test_regimes.Regimes.test_unsteady_and_unknown_driving) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 10.312s
+Ran 68 tests in 8.193s
 
 OK

@@ -1,0 +1,1037 @@
+{
+  "version": "1.3.0",
+  "source": "Synthetic examples only. No measured accuracy or CFD claims.",
+  "examples": {
+    "creeping": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "electrolyte",
+          "target": "pressure",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 0.0002,
+          "diameter_m": 0.0001,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "ca016c7bb5c66fb79f33a7b8fea0aa2b333837eec841b3fbc5d1a28731b2344f",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.0001,
+            0.0001
+          ],
+          "speed_m_s": [
+            0.0002,
+            0.0002
+          ],
+          "Re": [
+            0.012,
+            0.012
+          ]
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "stokes",
+            "reason": "Re 上界远小于 1，可试略去对流惯性。",
+            "backend": "内置直管平均压降"
+          }
+        ],
+        "cautions": [],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": true,
+        "markdown": "**建模前判断**\n\nlength_m = 0.0001　speed_m_s = 0.0002　Re = 0.012\n\nstokes　Re 上界远小于 1，可试略去对流惯性。（内置直管平均压降）\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      },
+      "estimate": {
+        "mode": "demo",
+        "formula": "Hagen–Poiseuille",
+        "pressure_loss_Pa": 1279.9999999999998,
+        "darcy_factor": 5333.333333333332,
+        "iterations": 0,
+        "numerical_bracket_pct": 0.0,
+        "scope": "恒物性充分发展圆管平均沿程压降，不含入口、局部构件与高差。迭代精度不代表预测误差。"
+      }
+    },
+    "electrolyte": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "electrolyte",
+          "target": "pressure",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 0.2,
+          "diameter_m": 0.002,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "399a4d6d2dd85308e6a5453c6380fd93a43d2185921a4ecf6c8fd2c428f060ff",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.002,
+            0.002
+          ],
+          "speed_m_s": [
+            0.2,
+            0.2
+          ],
+          "Re": [
+            240.0,
+            240.0
+          ]
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "laminar_ns",
+            "reason": "保留惯性解层流 Navier–Stokes，无需湍流闭合。",
+            "backend": "内置直管平均压降"
+          }
+        ],
+        "cautions": [],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": true,
+        "markdown": "**建模前判断**\n\nlength_m = 0.002　speed_m_s = 0.2　Re = 240\n\nlaminar_ns　保留惯性解层流 Navier–Stokes，无需湍流闭合。（内置直管平均压降）\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      },
+      "estimate": {
+        "mode": "demo",
+        "formula": "Hagen–Poiseuille",
+        "pressure_loss_Pa": 3200.0000000000005,
+        "darcy_factor": 0.26666666666666666,
+        "iterations": 0,
+        "numerical_bracket_pct": 0.0,
+        "scope": "恒物性充分发展圆管平均沿程压降，不含入口、局部构件与高差。迭代精度不代表预测误差。"
+      }
+    },
+    "transition": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "air",
+          "target": "pressure",
+          "rho_kg_m3": 1.2,
+          "mu_Pa_s": 1.8e-05,
+          "speed_m_s": [
+            3.0,
+            7.0
+          ],
+          "diameter_m": 0.01,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false,
+          "sound_m_s": 343.0,
+          "mean_free_path_m": 6.8e-08,
+          "density_change_pct": 1.0,
+          "roughness_m": 1e-06
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "needs_review",
+        "digest": "e378be6a8794b5afd7dc570db83f7e334516a173dadb0ca50e6cff167a45bb0f",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.01,
+            0.01
+          ],
+          "speed_m_s": [
+            3.0,
+            7.0
+          ],
+          "Re": [
+            2000.0,
+            4666.666666666667
+          ],
+          "Ma_max": 0.02040816326530612,
+          "Kn_max": 6.8e-06,
+          "density_change_pct": 1.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "transition_envelope",
+            "reason": "分段比较层流、转捩及湍流假设，记录目标量包络。",
+            "backend": "规划建议，需匹配外部求解器"
+          }
+        ],
+        "cautions": [
+          "Re 区间与 2300–4000 重叠。不能把单一流态外推到全工况。"
+        ],
+        "next_steps": [
+          "复核入口湍流度、发展长度和粗糙度。用压降或流场实测缩小不确定性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.01　speed_m_s = 3–7　Re = 2000–4666.7　Ma_max = 0.020408　Kn_max = 6.8e-06　density_change_pct = 1\n\ntransition_envelope　分段比较层流、转捩及湍流假设，记录目标量包络。（规划建议，需匹配外部求解器）\n\nRe 区间与 2300–4000 重叠。不能把单一流态外推到全工况。\n\n复核入口湍流度、发展长度和粗糙度。用压降或流场实测缩小不确定性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "air": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "air",
+          "target": "pressure",
+          "rho_kg_m3": 1.2,
+          "mu_Pa_s": 1.8e-05,
+          "speed_m_s": 12.0,
+          "diameter_m": 0.01,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false,
+          "sound_m_s": 343.0,
+          "mean_free_path_m": 6.8e-08,
+          "density_change_pct": 1.0,
+          "roughness_m": 1e-06
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "7daec092613f60546055f9755972fd6d30a38d4e224507973439539623a70c88",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.01,
+            0.01
+          ],
+          "speed_m_s": [
+            12.0,
+            12.0
+          ],
+          "Re": [
+            7999.999999999999,
+            7999.999999999999
+          ],
+          "Ma_max": 0.03498542274052478,
+          "Kn_max": 6.8e-06,
+          "density_change_pct": 1.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "turbulent_friction",
+            "reason": "只求充分发展直管的平均沿程压降，优先校核摩阻关联式。",
+            "backend": "内置直管平均压降"
+          }
+        ],
+        "cautions": [],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": true,
+        "markdown": "**建模前判断**\n\nlength_m = 0.01　speed_m_s = 12　Re = 8000　Ma_max = 0.034985　Kn_max = 6.8e-06　density_change_pct = 1\n\nturbulent_friction　只求充分发展直管的平均沿程压降，优先校核摩阻关联式。（内置直管平均压降）\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      },
+      "estimate": {
+        "mode": "demo",
+        "formula": "Darcy–Weisbach / Colebrook",
+        "pressure_loss_Pa": 284.4802160255537,
+        "darcy_factor": 0.032925950928883535,
+        "iterations": 17,
+        "numerical_bracket_pct": 0.008029798857234205,
+        "scope": "恒物性充分发展圆管平均沿程压降，不含入口、局部构件与高差。迭代精度不代表预测误差。"
+      }
+    },
+    "air_field": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "air",
+          "target": "mean_field",
+          "rho_kg_m3": 1.2,
+          "mu_Pa_s": 1.8e-05,
+          "speed_m_s": 12.0,
+          "diameter_m": 0.01,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false,
+          "sound_m_s": 343.0,
+          "mean_free_path_m": 6.8e-08,
+          "density_change_pct": 1.0,
+          "roughness_m": 1e-06
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "c0ef6bbcd8a06c53b41cf4bfb04ecb3e73c35945508fe688338d317f458b3f58",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.01,
+            0.01
+          ],
+          "speed_m_s": [
+            12.0,
+            12.0
+          ],
+          "Re": [
+            7999.999999999999,
+            7999.999999999999
+          ],
+          "Ma_max": 0.03498542274052478,
+          "Kn_max": 6.8e-06,
+          "density_change_pct": 1.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "rans",
+            "reason": "先求平均场并复核湍流闭合、近壁处理与入口条件。",
+            "backend": "流态建议，未执行 CFD"
+          }
+        ],
+        "cautions": [],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.01　speed_m_s = 12　Re = 8000　Ma_max = 0.034985　Kn_max = 6.8e-06　density_change_pct = 1\n\nrans　先求平均场并复核湍流闭合、近壁处理与入口条件。（流态建议，未执行 CFD）\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "air_eddies": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "air",
+          "target": "fluctuations",
+          "rho_kg_m3": 1.2,
+          "mu_Pa_s": 1.8e-05,
+          "speed_m_s": 12.0,
+          "diameter_m": 0.01,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false,
+          "sound_m_s": 343.0,
+          "mean_free_path_m": 6.8e-08,
+          "density_change_pct": 1.0,
+          "roughness_m": 1e-06
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "8b9936e01923e920e92fd3c6c3dd74f6d999e3979758c21508a37441b9f5619c",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.01,
+            0.01
+          ],
+          "speed_m_s": [
+            12.0,
+            12.0
+          ],
+          "Re": [
+            7999.999999999999,
+            7999.999999999999
+          ],
+          "Ma_max": 0.03498542274052478,
+          "Kn_max": 6.8e-06,
+          "density_change_pct": 1.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "scale_resolving",
+            "reason": "目标为波动统计，先定义频带和统计收敛标准，再评估 LES 等方案。",
+            "backend": "流态建议，未执行 CFD"
+          }
+        ],
+        "cautions": [],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.01　speed_m_s = 12　Re = 8000　Ma_max = 0.034985　Kn_max = 6.8e-06　density_change_pct = 1\n\nscale_resolving　目标为波动统计，先定义频带和统计收敛标准，再评估 LES 等方案。（流态建议，未执行 CFD）\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "pulsed": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "electrolyte",
+          "target": "pressure",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 1e-05,
+          "diameter_m": 0.002,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": false,
+          "fully_developed": true,
+          "disturbed": false,
+          "frequency_Hz": 500.0
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "needs_review",
+        "digest": "450571a2acc22b06182f7c7d990581475237bb62300ac13005aa4648a02cd893",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.002,
+            0.002
+          ],
+          "speed_m_s": [
+            1e-05,
+            1e-05
+          ],
+          "Re": [
+            0.012,
+            0.012
+          ],
+          "Wo_max": 43.416075273496055
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "unsteady_stokes",
+            "reason": "Re 上界远小于 1，可试略去对流惯性。",
+            "backend": "流态建议，未执行 CFD"
+          }
+        ],
+        "cautions": [
+          "Wo 表示脉动惯性尺度，低 Re 不保证可用稳态解。",
+          "非稳态工况需保留时间项并核对波形、瞬时速度范围和时间步。"
+        ],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.002　speed_m_s = 1e-05　Re = 0.012　Wo_max = 43.416\n\nunsteady_stokes　Re 上界远小于 1，可试略去对流惯性。（流态建议，未执行 CFD）\n\nWo 表示脉动惯性尺度，低 Re 不保证可用稳态解。\n\n非稳态工况需保留时间项并核对波形、瞬时速度范围和时间步。\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "wetting": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "porous",
+          "fluid": "electrolyte",
+          "target": "wetting_time",
+          "newtonian": true,
+          "steady": true,
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 1e-05,
+          "pore_diameter_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "porosity": 0.45,
+          "saturated": false,
+          "gamma_N_m": 0.025,
+          "angle_deg": 35.0,
+          "vented": true,
+          "pressure_Pa": 0.0,
+          "elevation_m": 0.0,
+          "resistance_known": true
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "37c1b03d26666119fb84b4574046152cffff8293341e2c2c187780f183b2d0cb",
+        "questions": [],
+        "indicators": {
+          "superficial_m_s": [
+            1e-05,
+            1e-05
+          ],
+          "length_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "speed_m_s": [
+            2.2222222222222223e-05,
+            2.2222222222222223e-05
+          ],
+          "Re_pore": [
+            1.5999999999999997e-06,
+            6.399999999999999e-06
+          ],
+          "Ca_max": 1.7777777777777777e-06,
+          "driving_Pa": [
+            170656.67589354,
+            682626.70357416
+          ],
+          "hydrostatic_bound_Pa": 0.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "washburn",
+            "reason": "仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。",
+            "backend": "内置 wetting 需另建工程"
+          }
+        ],
+        "cautions": [
+          "以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。"
+        ],
+        "next_steps": [
+          "对照实测吸液量、前沿位置和残余气体，检查早期速度上界。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nsuperficial_m_s = 1e-05　length_m = 1.2e-07–4.8e-07　speed_m_s = 2.2222e-05　Re_pore = 1.6e-06–6.4e-06　Ca_max = 1.7778e-06　driving_Pa = 1.7066e+05–6.8263e+05　hydrostatic_bound_Pa = 0\n\nwashburn　仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。（内置 wetting 需另建工程）\n\n以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。\n\n对照实测吸液量、前沿位置和残余气体，检查早期速度上界。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "trapped": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "porous",
+          "fluid": "electrolyte",
+          "target": "wetting_time",
+          "newtonian": true,
+          "steady": true,
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 1e-05,
+          "pore_diameter_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "porosity": 0.45,
+          "saturated": false,
+          "gamma_N_m": 0.025,
+          "angle_deg": 35.0,
+          "vented": false,
+          "pressure_Pa": 0.0,
+          "elevation_m": 0.0,
+          "resistance_known": true
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "needs_review",
+        "digest": "04d863c3ca20dc5f4b37f6ad0d9a0585439860e4e5fd613254473137a1c1575b",
+        "questions": [],
+        "indicators": {
+          "superficial_m_s": [
+            1e-05,
+            1e-05
+          ],
+          "length_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "speed_m_s": [
+            2.2222222222222223e-05,
+            2.2222222222222223e-05
+          ],
+          "Re_pore": [
+            1.5999999999999997e-06,
+            6.399999999999999e-06
+          ],
+          "Ca_max": 1.7777777777777777e-06,
+          "driving_Pa": [
+            170656.67589354,
+            682626.70357416
+          ],
+          "hydrostatic_bound_Pa": 0.0
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "two_phase_porous",
+            "reason": "仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。",
+            "backend": "需两相模型或补齐假设验证"
+          }
+        ],
+        "cautions": [
+          "以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。",
+          "存在困气或背压，需两相饱和度、排气与气体压缩模型。"
+        ],
+        "next_steps": [
+          "对照实测吸液量、前沿位置和残余气体，检查早期速度上界。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nsuperficial_m_s = 1e-05　length_m = 1.2e-07–4.8e-07　speed_m_s = 2.2222e-05　Re_pore = 1.6e-06–6.4e-06　Ca_max = 1.7778e-06　driving_Pa = 1.7066e+05–6.8263e+05　hydrostatic_bound_Pa = 0\n\ntwo_phase_porous　仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。（需两相模型或补齐假设验证）\n\n以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。\n\n存在困气或背压，需两相饱和度、排气与气体压缩模型。\n\n对照实测吸液量、前沿位置和残余气体，检查早期速度上界。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "saturated": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "porous",
+          "fluid": "electrolyte",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "newtonian": true,
+          "steady": true,
+          "porosity": 0.45,
+          "pore_diameter_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "speed_m_s": 1e-05,
+          "target": "pressure",
+          "saturated": true,
+          "permeability_m2": 1e-14,
+          "beta_1_m": 5000000.0
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "9c06250b7c872a4d9c3e5ea64ec14cb0a89b893d263b3dd9643a7e20f6c588e5",
+        "questions": [],
+        "indicators": {
+          "superficial_m_s": [
+            1e-05,
+            1e-05
+          ],
+          "length_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "speed_m_s": [
+            2.2222222222222223e-05,
+            2.2222222222222223e-05
+          ],
+          "Re_pore": [
+            1.5999999999999997e-06,
+            6.399999999999999e-06
+          ],
+          "Forchheimer_ratio_max": 3.0000000000000004e-07,
+          "quadratic_fraction_pct": 2.9999991000002707e-05
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "darcy",
+            "reason": "按拟合压降式的二次项占比和孔 Re 判断能否省略惯性阻力。",
+            "backend": "规划建议，需匹配外部求解器"
+          }
+        ],
+        "cautions": [
+          "以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。"
+        ],
+        "next_steps": [
+          "在最大流量处检查线性与二次压降，确认渗透率与系数使用同一表观速度定义。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nsuperficial_m_s = 1e-05　length_m = 1.2e-07–4.8e-07　speed_m_s = 2.2222e-05　Re_pore = 1.6e-06–6.4e-06　Forchheimer_ratio_max = 3e-07　quadratic_fraction_pct = 3e-05\n\ndarcy　按拟合压降式的二次项占比和孔 Re 判断能否省略惯性阻力。（规划建议，需匹配外部求解器）\n\n以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。\n\n在最大流量处检查线性与二次压降，确认渗透率与系数使用同一表观速度定义。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "coupled": {
+      "input": {
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "source": "synthetic demonstration",
+        "flow": {
+          "geometry": "porous",
+          "fluid": "electrolyte",
+          "target": "wetting_time",
+          "newtonian": true,
+          "steady": true,
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 1e-05,
+          "pore_diameter_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "porosity": 0.45,
+          "saturated": false,
+          "gamma_N_m": 0.025,
+          "angle_deg": 35.0,
+          "vented": true,
+          "pressure_Pa": 0.0,
+          "elevation_m": 0.0,
+          "resistance_known": true
+        },
+        "heat": {
+          "h_W_m2K": 15.0,
+          "k_W_mK": 0.5,
+          "volume_m3": 1e-05,
+          "area_m2": 0.02,
+          "uniform": false,
+          "target": "hotspot"
+        },
+        "transport": {
+          "speed_m_s": 1e-05,
+          "length_m": 2e-05,
+          "diffusivity_m2_s": 1e-10,
+          "species": "concentrated_ion"
+        },
+        "kinetics": {
+          "j_A_m2": 20.0,
+          "j0_A_m2": 5.0,
+          "symmetric": true,
+          "concentration_controlled": false
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "candidate",
+        "digest": "4bcadfd416594e326e798f8594668fa838ebd6f44213c494a280c8b5cfb78c1e",
+        "questions": [],
+        "indicators": {
+          "superficial_m_s": [
+            1e-05,
+            1e-05
+          ],
+          "length_m": [
+            1.2e-07,
+            4.8e-07
+          ],
+          "speed_m_s": [
+            2.2222222222222223e-05,
+            2.2222222222222223e-05
+          ],
+          "Re_pore": [
+            1.5999999999999997e-06,
+            6.399999999999999e-06
+          ],
+          "Ca_max": 1.7777777777777777e-06,
+          "driving_Pa": [
+            170656.67589354,
+            682626.70357416
+          ],
+          "hydrostatic_bound_Pa": 0.0,
+          "Bi": 0.015,
+          "thermal_length_m": 0.0005,
+          "Pe_mass": [
+            2.0000000000000004,
+            2.0000000000000004
+          ],
+          "j_over_2j0_max": 2.0,
+          "linear_eta_error_pct": 38.539128082335175
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "washburn",
+            "reason": "仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。",
+            "backend": "内置 wetting 需另建工程"
+          },
+          {
+            "domain": "heat",
+            "model": "spatial_heat",
+            "reason": "存在空间梯度、非均匀热源或热点目标，需保留空间传热。",
+            "backend": "单热容拟合或匹配薄箔时采用 thermal，其他几何另建模型"
+          },
+          {
+            "domain": "transport",
+            "model": "concentrated_solution_advection",
+            "reason": "保留对流和扩散，检查边界层与数值耗散。",
+            "backend": "选型建议，现有隔膜近似不含任意速度场"
+          },
+          {
+            "domain": "kinetics",
+            "model": "symmetric_bv",
+            "reason": "比较线性与完整对称 Butler–Volmer 的活化过电势。该偏差只针对活化项。",
+            "backend": "内置电化学模型保留完整对称式，不会静默改动模型"
+          }
+        ],
+        "cautions": [
+          "以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。",
+          "低 Pe 仅提示对流较弱。离子仍需检查电迁移、电荷守恒和活度。"
+        ],
+        "next_steps": [
+          "对照实测吸液量、前沿位置和残余气体，检查早期速度上界。",
+          "核对热量收支、方向导热率、接触热阻与实测温度。Bi 不能单独保证温度误差。",
+          "检查通量守恒和峰值浓差，浓溶液须核对传递数与热力学因子。",
+          "复核交换电流密度、界面浓度及温度。",
+          "先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+        ],
+        "purpose": "screen",
+        "tolerance_pct": 5.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nsuperficial_m_s = 1e-05　length_m = 1.2e-07–4.8e-07　speed_m_s = 2.2222e-05　Re_pore = 1.6e-06–6.4e-06　Ca_max = 1.7778e-06　driving_Pa = 1.7066e+05–6.8263e+05　hydrostatic_bound_Pa = 0　Bi = 0.015　thermal_length_m = 0.0005　Pe_mass = 2　j_over_2j0_max = 2　linear_eta_error_pct = 38.539\n\nwashburn　仅在可排气、近似恒定接触角、毛细管束且横向交换可忽略时简化。（内置 wetting 需另建工程）\n\nspatial_heat　存在空间梯度、非均匀热源或热点目标，需保留空间传热。（单热容拟合或匹配薄箔时采用 thermal，其他几何另建模型）\n\nconcentrated_solution_advection　保留对流和扩散，检查边界层与数值耗散。（选型建议，现有隔膜近似不含任意速度场）\n\nsymmetric_bv　比较线性与完整对称 Butler–Volmer 的活化过电势。该偏差只针对活化项。（内置电化学模型保留完整对称式，不会静默改动模型）\n\n以表观速度除孔隙率估算孔内速度，使用孔径计算 Re_pore。禁止沿用管流阈值。\n\n低 Pe 仅提示对流较弱。离子仍需检查电迁移、电荷守恒和活度。\n\n对照实测吸液量、前沿位置和残余气体，检查早期速度上界。\n\n核对热量收支、方向导热率、接触热阻与实测温度。Bi 不能单独保证温度误差。\n\n检查通量守恒和峰值浓差，浓溶液须核对传递数与热力学因子。\n\n复核交换电流密度、界面浓度及温度。\n\n先筛查敏感参数和工况两端，仅在决策会改变时升级。"
+      }
+    },
+    "ranking": {
+      "input": {
+        "purpose": "design",
+        "decision": {
+          "quantity": "平均压降",
+          "unit": "Pa",
+          "scale": 3200.0,
+          "gap": 64.0
+        },
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "electrolyte",
+          "target": "pressure",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 0.2,
+          "diameter_m": 0.002,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false
+        },
+        "source": "synthetic demonstration"
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "needs_input",
+        "digest": "692af7c410bb07c051444ec0d85f766c1e7af2e22ba33f05c1bb2655fdc88736",
+        "questions": [
+          "请确认用途与目标量允许误差百分数，接近零时用明确的正参考尺度，请补充 tolerance_pct"
+        ],
+        "indicators": {
+          "length_m": [
+            0.002,
+            0.002
+          ],
+          "speed_m_s": [
+            0.2,
+            0.2
+          ],
+          "Re": [
+            240.0,
+            240.0
+          ]
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "laminar_ns",
+            "reason": "保留惯性解层流 Navier–Stokes，无需湍流闭合。",
+            "backend": "流态建议，未执行 CFD"
+          }
+        ],
+        "cautions": [
+          "按每个方案最多占最小差距的四分之一，建议相对预算 0.5%。请核对该工程约定。"
+        ],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先在极端工况比较两级物理模型及离散尺度，确认排序和指标不变。",
+          "尚未提供目标量对照结果。请先做小算例，不能宣称达到指定精度。"
+        ],
+        "purpose": "design",
+        "tolerance_pct": null,
+        "suggested_pct": 0.5,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.002　speed_m_s = 0.2　Re = 240\n\nlaminar_ns　保留惯性解层流 Navier–Stokes，无需湍流闭合。（流态建议，未执行 CFD）\n\n按每个方案最多占最小差距的四分之一，建议相对预算 0.5%。请核对该工程约定。\n\n请确认用途与目标量允许误差百分数，接近零时用明确的正参考尺度，请补充 tolerance_pct\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先在极端工况比较两级物理模型及离散尺度，确认排序和指标不变。\n\n尚未提供目标量对照结果。请先做小算例，不能宣称达到指定精度。"
+      }
+    },
+    "refine": {
+      "input": {
+        "purpose": "design",
+        "tolerance_pct": 2.0,
+        "flow": {
+          "geometry": "round_pipe",
+          "fluid": "electrolyte",
+          "target": "pressure",
+          "rho_kg_m3": 1200.0,
+          "mu_Pa_s": 0.002,
+          "speed_m_s": 0.2,
+          "diameter_m": 0.002,
+          "length_m": 1.0,
+          "newtonian": true,
+          "steady": true,
+          "fully_developed": true,
+          "disturbed": false
+        },
+        "source": "synthetic demonstration",
+        "evidence": {
+          "quantity": "平均压降",
+          "unit": "Pa",
+          "scale": 3200.0,
+          "coarse": 3060.0,
+          "fine": 3200.0,
+          "alternate": 3210.0,
+          "residual_ok": true,
+          "conservation_ok": true
+        }
+      },
+      "assessment": {
+        "schema": "cellfield.chat.v1",
+        "kind": "assessment",
+        "calculated": false,
+        "files": [],
+        "status": "needs_review",
+        "digest": "7d5f6d846dbfb808c19d03697a0931c34151497c2c298000b73aa5a0129dd3fc",
+        "questions": [],
+        "indicators": {
+          "length_m": [
+            0.002,
+            0.002
+          ],
+          "speed_m_s": [
+            0.2,
+            0.2
+          ],
+          "Re": [
+            240.0,
+            240.0
+          ],
+          "grid_change_pct": 4.375,
+          "model_change_pct": 0.3125
+        },
+        "candidates": [
+          {
+            "domain": "flow",
+            "model": "laminar_ns",
+            "reason": "保留惯性解层流 Navier–Stokes，无需湍流闭合。",
+            "backend": "待复核，暂不执行直管压降"
+          }
+        ],
+        "cautions": [
+          "离散变化超过半数容差预算，先独立加密网格与缩短时间步。"
+        ],
+        "next_steps": [
+          "检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。",
+          "先在极端工况比较两级物理模型及离散尺度，确认排序和指标不变。"
+        ],
+        "purpose": "design",
+        "tolerance_pct": 2.0,
+        "suggested_pct": null,
+        "accuracy_certified": false,
+        "pipe_estimate_available": false,
+        "markdown": "**建模前判断**\n\nlength_m = 0.002　speed_m_s = 0.2　Re = 240　grid_change_pct = 4.375　model_change_pct = 0.3125\n\nlaminar_ns　保留惯性解层流 Navier–Stokes，无需湍流闭合。（待复核，暂不执行直管压降）\n\n离散变化超过半数容差预算，先独立加密网格与缩短时间步。\n\n检查质量守恒、压降和目标量对网格、时间步与模型假设的敏感性。\n\n先在极端工况比较两级物理模型及离散尺度，确认排序和指标不变。"
+      }
+    }
+  }
+}
