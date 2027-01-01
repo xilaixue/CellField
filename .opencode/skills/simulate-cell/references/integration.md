@@ -10,6 +10,12 @@
 - 模型本体由 Python 求解，模型结果不是大模型猜测。实际装入 OpenCode 的技能路径是 .opencode/skills/simulate-cell/SKILL.md。十个子任务在 .opencode/agents/cf-*.md。新环境用 opencode debug skill 与 opencode agent list 核查。按宿主版本及企业策略配置子任务、只读权限与可用工具。Markdown 中的只读约定不能代替宿主的权限策略。
 - [OpenCode Skills](https://opencode.ai/docs/skills/) 与 [Agents](https://opencode.ai/docs/agents/)。
 
+## 模型选型接入
+
+将 [选型输入](selection.md) 传入 `POST /api/v1/assess` 或 `POST /api/v1/chat`。后者收到唯一字段 `assessment` 时走同一逻辑。先用 `GET /api/v1/assess/examples` 取 `air` 或 `coupled` 作为字段模板。请勿混传 `config`、审批或执行标志。HTTP 200 下仍须检查 `status` 与 `questions`。语法或字段错误返回 422。`candidate` 只表示候选方案，`needs_input` 和 `needs_review` 都要暂停本次选择。前端示例可显示无量纲数、候选、理由和后续检查。CLI 对应 `python cf.py chat --assess review.json`。两条 HTTP 接口均不执行 `--pressure`。
+
+研究模式下 `wetting` 的 `/check` 会复核 `wetting_context`，缺项或假设不符时不能批准。有效时附加 `assessment`，交由人核对本版工程摘要。正式计算后在结果 JSON 和 Markdown 报告中保留复核信息。其他模型的选型由主 Agent 和宿主流程调度，直接调用 `/solve` 并不会自动评估所有跨物理假设。
+
 ## HTTP 契约
 
 使用 UTF-8 的 application/json。接口不接收任意命令、数据库口令或服务器文件路径。入口前缀 /api/v1。
@@ -17,6 +23,8 @@
 |方法与路径|作用|
 |---|---|
 |GET /models|返回 models 和 formats。每个参数定义依次为中文标签、单位、示例值、下限、上限。真实工程留空|
+|GET /assess/examples|返回 13 组可编辑的合成选型输入|
+|POST /assess|提交单独的 `{"assessment": 选型对象}`。返回 `cellfield.chat.v1`，`kind=assessment`，`calculated=false`，不启动求解或确认|
 |POST /check|输入 {"config": 工程对象}。返回 ready 或 needs_input、questions、approval_needed、digest|
 |POST /chat|输入与 /solve 相同，演示另需 explicit_demo=true。HTTP 200 的 status 区分缺参、待确认、已求解和需复核|
 |POST /solve|输入 {"config": 已确认工程,"formats":["png","html","xlsx"],"refine":true}。separator 和 moving 支持 refine。返回 job、files 和 result|
