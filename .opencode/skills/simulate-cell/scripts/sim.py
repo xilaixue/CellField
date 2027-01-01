@@ -17,14 +17,14 @@ def doctor():
     return 0 if all((s['numpy'],s['scipy'])) else 2
 def main(argv):
     if argv and argv[0]=='doctor':return doctor()
-    if argv and argv[0] in ('bridge','analyze','team','chat'):
+    if argv and argv[0] in ('bridge','analyze','team','chat','assess'):
         from importlib import import_module
-        return import_module('cellfield.'+{'analyze':'analysis'}.get(argv[0],argv[0])).main(argv[1:])
+        return import_module('cellfield.'+{'analyze':'analysis','assess':'screen'}.get(argv[0],argv[0])).main(argv[1:])
     from cellfield.engine import (MODELS,template,normal,readjson,dumps,catalog,validate,digest,run,refine)
     from cellfield.export import export,FORMATS
     p=argparse.ArgumentParser(description='CellField • 离线多物理场仿真')
     sub=p.add_subparsers(dest='cmd',required=True)
-    for act in ('doctor','bridge','analyze','team','chat','models','template','check','approve','solve','demo','verify','fundamentals','serve','attach-map','attach-volume','material','suite'):
+    for act in ('doctor','bridge','analyze','team','chat','models','template','check','approve','solve','demo','assess','verify','fundamentals','serve','attach-map','attach-volume','material','suite'):
         s=sub.add_parser(act)
         if act in ('template','demo'):s.add_argument('model',choices=list(MODELS))
         if act=='template':s.add_argument('--demo',action='store_true')
@@ -39,7 +39,7 @@ def main(argv):
         if act=='serve':
             s.add_argument('--port',type=int,default=8765)
             s.add_argument('--open',action='store_true')
-        if act not in ('doctor','bridge','analyze','team','chat'):s.add_argument('--out',required=act in ('approve','attach-map','attach-volume','material'))
+        if act not in ('doctor','bridge','analyze','team','chat','assess'):s.add_argument('--out',required=act in ('approve','attach-map','attach-volume','material'))
     a=p.parse_args(argv)
     def emit(obj,code=0):
         text=dumps(obj,indent=2)
@@ -111,7 +111,11 @@ def main(argv):
     issues=validate(c)
     if a.cmd=='check' or issues:
         obj={'status':'needs_input' if issues else 'ready','questions':issues,'digest':digest(c)}
-        if a.cmd=='check':return emit(obj,2 if issues else 0)
+        if a.cmd=='check':
+            if c.get("model")=="wetting" and c.get("mode")=="study" and not validate(c,False):
+                from cellfield.screen import wetting_review
+                obj["assessment"]=wetting_review(c["params"],c["wetting_context"])
+            return emit(obj,2 if issues else 0)
         print(dumps(obj));return 2
     formats=FORMATS if a.formats=='all' else [v.strip() for v in a.formats.split(',') if v.strip()]
     r=run(c)
