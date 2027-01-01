@@ -6,6 +6,16 @@
 @media(min-width:1500px){#map{height:390px}.layout{grid-template-columns:335px minmax(0,1fr)}}
 @media(max-width:1100px){.metrics{grid-template-columns:repeat(2,1fr);gap:10px 0}.metric:nth-child(even){border:0}.layout{gap:15px;grid-template-columns:260px minmax(0,1fr);padding:16px 2vw}article{padding:15px}#inspect{display:block}#inspect>div{margin:12px 0}}
 @media(max-width:770px){.layout{display:flex;flex-direction:column;padding:14px}.layout>*{width:100%}aside{position:static;max-height:none}#inputs{max-height:260px;min-height:0}header{height:55px;gap:9px}header span:first-of-type{display:none}.metric strong{font-size:21px}.metric{padding:0 10px}h1{font-size:22px}#map{height:260px}.control{padding:13px}#action{padding:12px}#chart{height:210px}.control p{font-size:12px}#geometry{height:73px}#variable,#axis{max-width:90%}}
+
+#triage{margin:12px 0;border:1px solid #cbdfe3;background:white;padding:12px 16px;border-radius:10px}
+#triage summary{color:#096c65}#triage select{max-width:100%}
+#tfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:9px;padding:12px 0}
+#tfields label{font-size:12px;color:#496577;display:flex;flex-direction:column;justify-content:end}
+#tfields input{width:100%;padding:6px;margin-top:4px}
+#tin{width:100%;max-width:100%;font:13px/1.5 monospace;color:#143b4b;background:#f7fbfd;border:1px solid #bfd4dc}
+#tout{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+#tout strong{display:block;border-left:3px solid currentColor;padding:4px 10px}
+#tout p{margin:8px 0}#tout .tag{display:inline-block;background:#eff6f8;padding:5px 10px;margin:4px 6px 4px 0;border-radius:6px}
 </style></head>
 <body><header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#76e1cc" stroke-width="1.8"><path d="M2 12 18 4 34 12 18 20Z" fill="#28736e"/><path d="m2 18 16 8 16-8M2 24l16 8 16-8M10 8l16 8M26 8l-16 8"/></svg><b>CellField</b><span>电池仿真工作台</span><span class="side"><i></i><span id="env">本地工作区</span></span></header>
 <div class="layout"><aside>
@@ -19,6 +29,15 @@
 </div></aside>
 <main><div class="labels"><div><div class="kicker" id="kicker">SIMULATION  /  WORKSPACE</div><h1 id="title"></h1></div><span id="state" class="state"></span></div>
 <div id="notice"></div>
+<details id="triage" hidden>
+<summary>建模前判断　·　流态、物理假设和目标精度</summary>
+<p class="note">选择合成工况，修改参数或展开完整输入。区间按 [下限, 上限] 填写。此处独立检查适用性，不会改写左侧工程或启动场求解。</p>
+<select id="tmodel" aria-label="选择判断工况"></select>
+<div id="tfields"></div>
+<details><summary>完整输入　·　可替换为自己的 JSON</summary>
+<textarea id="tin" aria-label="判断输入" rows="12" spellcheck="false"></textarea></details>
+<button id="trun" class="go" style="margin-top:10px">检查模型适用性</button>
+<div id="tout" aria-live="polite"></div></details>
 <div id="results" hidden>
 <div class="metrics" id="metrics"></div>
 <article id="spatial"><div class="labels"><h3 id="fieldTitle">空间分布</h3><select id="field" aria-label="场变量"></select><div class="seg"><button id="plane" class="active">二维切片</button><button id="surface">三维曲面</button></div></div>
@@ -29,7 +48,7 @@
 <article id="inspect"><div><h3>全部指标</h3><table id="more"></table><details><summary>数值检查</summary><table id="checks"></table><div id="reftext" class="note"></div></details></div><div><h3>适用范围</h3><ul id="limits"></ul><div class="sub">输入摘要</div><div id="digest"></div></div></article>
 <article id="exports"><h3>计算文件</h3><div class="links" id="files"></div></article></div>
 <article id="empty"><h3>核对模型与输入</h3><p>研究工程需要每项数值和来源。求解前请核对边界、物性、网格与实验工况。修改后原有的确认会失效。</p><div id="design"></div><p class="note">输入摘要仅用于绑定当前版本。重新打开研究工程后请再次核对。</p></article></main></div>
-<div id="how" class="minor">CellField 1.2　·　计算结果用于科研筛选。模型自检无法替代实测验证或安全评估。</div>
+<div id="how" class="minor">CellField 1.3　·　计算结果用于科研筛选。模型自检无法替代实测验证或安全评估。</div>
 <script>
 'use strict';
 const EMBED=/*EMBED*/null;
@@ -52,9 +71,29 @@ function geometry(){
  $('geometry').title=EMBED?'橙点为缺陷中心':'单击示意图可定位横向缺陷中心，厚度在几何参数中调整';
  g.fillStyle='#324d61';g.fillRect(0,t,w,3);text(g,0,h-2,'金属界面  y = 0','left');text(g,w,h-2,(p.nx||'–')+' × '+(p.nl?(p.dc?3:2)*p.nl:'–')+' 网格','right')
 }
+const wetLabels={rho_kg_m3:'密度 (kg/m³)',superficial_upper_m_s:'表观速度上界 (m/s)',elevation_m:'垂向高度上界 (m)',tolerance_pct:'允许误差 (%)',newtonian:'牛顿流体',quasi_steady:'准稳态',vented:'排气通畅',resistance_known:'阻力已标定',no_lateral_exchange:'可忽略横向交换',source:'依据与来源'};
+function wetForm(div){
+ const w=c.wetting_context??={};
+ const group=document.createElement('details');
+ group.open=true;group.innerHTML='<summary>浸润假设复核</summary><p class="note">使用独立的速度上界和同工况标定。任一假设未知请留空。</p>';
+ for(const [k,label] of E(wetLabels)){
+  const bool=['newtonian','quasi_steady','vented','resistance_known','no_lateral_exchange'].includes(k);
+  const box=document.createElement('div');box.className='entry';
+  const wrap=document.createElement('label');wrap.textContent=label;
+  const input=document.createElement(bool?'select':'input');
+  if(bool)input.innerHTML='<option value="">待确认</option><option value="true">是</option><option value="false">否</option>';
+  else if(k==='source')input.className='source';
+  else {input.type='number';input.step='any';input.min='0'}
+  input.value=w[k]??'';input.disabled=!!EMBED;input.title=k;
+  input.oninput=()=>{w[k]=input.value===''?null:bool?input.value==='true':k==='source'?input.value:Number(input.value);c.approval='';invalidate()};
+  wrap.append(input);box.append(wrap);group.append(box)
+ }
+ div.prepend(group);formSummary()
+}
 function formSummary(){
  if(!c||!models[c.model])return;
- $('design').innerHTML='<table>'+E(models[c.model].params).map(([k,v])=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(c.params[k]??'待填')+' '+esc(v[1])+'</td><td>'+esc(c.sources?.[k]||'')+'</td></tr>').join('')+'</table>'
+ $('design').innerHTML='<table>'+E(models[c.model].params).map(([k,v])=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(c.params[k]??'待填')+' '+esc(v[1])+'</td><td>'+esc(c.sources?.[k]||'')+'</td></tr>').join('')+
+ (c.model==='wetting'&&c.mode==='study'?E(wetLabels).map(([k,label])=>'<tr><td>'+esc(label)+'</td><td colspan="2">'+esc(c.wetting_context?.[k]??'待确认')+'</td></tr>').join(''):'')+'</table>'
 }
 function invalidate(){formSummary();version++;stop();r=null;job=null;$('empty').hidden=false;$('results').hidden=true;$('state').className='state';$('state').textContent='待求解';$('notice').textContent='';geometry()}
 function build(conf){
@@ -69,7 +108,7 @@ function build(conf){
  inp.oninput=()=>{c.params[k]=inp.value===''?null:Number(inp.value);c.approval='';invalidate()};
  if(c.mode==='study'){let b=document.createElement('input');b.className='source';b.value=c.sources?.[k]||'';b.readOnly=!!EMBED;b.placeholder='来源或设定依据';b.oninput=()=>{c.sources=c.sources||{};c.sources[k]=b.value;c.approval='';invalidate()};box.append(b)}
  g.append(box)
- });div.scrollTop=0;geometry()
+ });if(c.model==='wetting'&&c.mode==='study')wetForm(div);div.scrollTop=0;geometry()
 }
 function seg(is3){mode3=is3;$('plane').classList.toggle('active',!is3);$('surface').classList.toggle('active',is3);$('map').style.touchAction=is3?'none':'pan-y';$('map').style.cursor=is3?'grab':'crosshair';$('tip').hidden=true;map()}
 function stop(){if(play)clearInterval(play);play=null;$('play').textContent='播放'}
@@ -138,7 +177,7 @@ async function api(endpoint,body){let resp=await fetch('api/v1/'+endpoint,body?{
 async function solve(){
  let btn=$('solve');btn.disabled=true;btn.textContent='计算中…';let id=version,conf=structuredClone(c);
  try{let a=await api('check',{config:conf});if(version!==id)return;
- if(a.approval_needed){if(!confirm('请核对几何、材料来源、边界条件、数值设置和工况。确认本版输入并启动计算？\n'+a.digest))return;conf.approval=a.digest;c.approval=a.digest}
+ if(a.approval_needed){if(!confirm((a.assessment?a.assessment.markdown+'\n\n':'')+'请核对几何、材料来源、边界条件、数值设置和工况。确认本版输入并启动计算？\n'+a.digest))return;conf.approval=a.digest;c.approval=a.digest}
  else if(a.questions.length)throw Error(a.questions.join('\n'));
  let data=await api('solve',{config:conf,formats:[...document.querySelectorAll('#formats input:checked')].map(e=>e.value),refine:['separator','moving'].includes(c.model)&&$('refinement').checked});if(version===id)show(data)
  }catch(e){if(version===id)$('notice').textContent=e.message}finally{btn.disabled=false;btn.textContent='开始求解'}
@@ -151,12 +190,56 @@ $('models').onchange=()=>change(!c||c.mode==='demo');$('demo').onclick=()=>chang
 $('load').onclick=()=>$('upload').click();$('upload').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Object.hasOwn(models,d.model)||!d.params)throw Error('工程文件无效');if(d.mode==='study')d.approval='';build(d)}catch(x){$('notice').textContent=x.message}finally{e.target.value=''}};
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));a.download=c.model+'.json';a.click();URL.revokeObjectURL(a.href)};
 window.onresize=()=>{if(c)geometry();if(r){map();curves()}};
+async function setupTriage(){
+ const samples=await api('assess/examples'), sel=$('tmodel'), tin=$('tin'), out=$('tout'), fields=$('tfields');
+ const names={air:'空气 · 平均沿程压降',air_field:'空气 · 平均流场',air_eddies:'空气 · 脉动统计',creeping:'电解液 · 蠕动流',electrolyte:'电解液 · 层流',transition:'空气 · 跨过渡区',pulsed:'电解液 · 脉动入口',wetting:'浸润 · 正常排气',trapped:'浸润 · 孔内困气',saturated:'多孔介质 · 饱和渗流',coupled:'耦合 · 热点与离子输运',ranking:'决策 · 反推容差',refine:'对照 · 网格与物理模型'};
+ const props={speed_m_s:'速度或区间 (m/s)',diameter_m:'内径 (m)',pore_diameter_m:'孔径 (m)',rho_kg_m3:'密度 (kg/m³)',mu_Pa_s:'动力黏度 (Pa·s)',frequency_Hz:'频率 (Hz)',porosity:'孔隙率',density_change_pct:'最大密度变化 (%)',gap:'需区分的差距',scale:'比较尺度',tolerance_pct:'允许误差 (%)'};
+ let stamp=0;
+ const clear=()=>{stamp++;out.replaceChildren()};
+ function renderFields(d){
+  fields.replaceChildren();
+  for(const [k,label] of E(props)){
+   const group=k==='tolerance_pct'?d:['gap','scale'].includes(k)?d.decision:d.flow;
+   if(!group||(!(k in group)&&k!=='tolerance_pct'))continue;
+   const wrap=document.createElement('label');wrap.textContent=label;
+   const field=document.createElement('input');field.value=group[k]==null?'':JSON.stringify(group[k]);field.placeholder='待确认';
+   field.oninput=()=>{
+    clear();
+    try{const n=field.value.trim()?JSON.parse(field.value):null;
+     if(n!==null&&typeof n!=='number'&&!Array.isArray(n))throw Error('需要数值');
+     group[k]=n;field.setCustomValidity('');tin.value=JSON.stringify(d,null,2);
+    }catch{field.setCustomValidity('请填写数字或完整区间');out.textContent='请完成参数输入。'}
+   };
+   wrap.append(field);fields.append(wrap)
+  }
+ }
+ for(const [k,label] of E(names))if(samples[k])sel.add(new Option(label,k));
+ sel.onchange=()=>{clear();let sample=structuredClone(samples[sel.value]);tin.value=JSON.stringify(sample,null,2);renderFields(sample)};
+ tin.oninput=()=>{clear();fields.replaceChildren();try{renderFields(JSON.parse(tin.value))}catch{}};
+ $('trun').onclick=async()=>{
+  clear();const id=stamp;
+  const add=(tag,msg,cs='')=>{let e=document.createElement(tag);e.className=cs;e.textContent=msg;out.append(e);return e};
+  try{
+   if(fields.querySelector(':invalid'))throw Error('请完成参数输入。');
+   const result=await api('assess',{assessment:JSON.parse(tin.value)});if(stamp!==id)return;
+   add('strong',({candidate:'可作为候选',needs_input:'需要补充信息',needs_review:'需要复核'})[result.status]).style.color=result.status==='candidate'?'#087469':'#955720';
+   const fmt=x=>+x.toPrecision(5);
+   for(const [k,v] of E(result.indicators))add('span',k+' = '+(Array.isArray(v)?[...new Set(v.map(fmt))].join(' – '):fmt(v)),'tag');
+   for(const c of result.candidates)add('p',c.model+'　'+c.reason+'（'+c.backend+'）');
+   for(const msg of [...result.questions,...result.cautions])add('p',msg).style.color='#915020';
+   for(const msg of result.next_steps)add('p',msg);
+   add('small','本次仅作选型。目标精度需用独立证据验证。')
+  }catch(err){if(stamp===id)out.textContent=err.message}
+ };
+ sel.onchange();$('triage').hidden=false
+}
 async function init(){
  if(EMBED){
  $('env').textContent=EMBED.gallery?'离线算例库':'离线结果';$('sourceRow').hidden=$('live').hidden=$('solve').hidden=true;
  models=EMBED.models||{[EMBED.config.model]:{title:EMBED.result.title,scope:EMBED.result.scope,params:Object.fromEntries(E(EMBED.config.params).map(([k,v])=>[k,[k,EMBED.config.units?.[k]||'',v,-1e30,1e30]]))}};
  $('kicker').textContent='CELLFIELD   /   RESULT EXPLORER';$('save').textContent='下载工程输入'
  }else{
+ setupTriage().catch(err=>{$('triage').hidden=false;$('tout').textContent=err.message});
  let data=await api('models');models=data.models;$('formats').innerHTML=data.formats.map(k=>'<label><input type="checkbox" value="'+k+'" '+(['html','png','csv','report'].includes(k)?'checked':'')+'>'+k+'</label>').join('')
  }
  $('models').innerHTML=E(models).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v.title)+'</option>').join('');
