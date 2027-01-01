@@ -8,7 +8,14 @@ export function mountCellField(messageNode, packet, getFileUrl) {
   function item(tag,text,style=""){
     const node=document.createElement(tag);node.textContent=text;node.style.cssText=style;box.append(node);return node;
   }
-  if(packet.calculated){
+  if(packet.kind==="assessment"){
+    item("strong","建模前判断 · "+({candidate:"候选方案",needs_review:"需要复核",needs_input:"需要补充信息"}[packet.status]||"待确认"),"font-size:18px");
+    for(const [k,v] of Object.entries(packet.indicators)) item("div",k+"　"+(Array.isArray(v)? v.map(x=>+x.toPrecision(5)).join(" – "):+v.toPrecision(5)));
+    for(const c of packet.candidates) item("div",c.model+"　"+c.reason+"　"+c.backend,"color:#08645f;margin:6px 0");
+    for(const s of [...packet.questions,...packet.cautions]) item("div",s,"color:#924510");
+    for(const s of packet.next_steps) item("div",s);
+    item("small","选型不代表达到目标精度，未启动场求解。");
+  }else if(packet.calculated){
     if (!/^[0-9a-f]{32}$/.test(packet.job)) throw Error("Invalid job");
     function file(name){
       if(!/^[a-z0-9_]+\.[a-z0-9]+$/.test(name) || !packet.files.includes(name)) throw Error("Invalid file");
