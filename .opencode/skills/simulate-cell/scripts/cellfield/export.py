@@ -206,11 +206,13 @@ def export(root,c,r,formats):
         lines=['# '+r['title'],'',caption(r),'',r['scope'],'','## 计算结果','',*(f'- {k}　{v:.7g}' for k,v in r['metrics'].items()),'','## 本次检查','',
           *(f'- {"通过" if v else "待复核"}　{k}' for k,v in r['checks'].items()),'','## 适用边界','',*('- '+s for s in r['limits']),'',
           '输入、计算明细与再现条件分别见 project.json、result.json、manifest.json。']
+        if r.get("assessment"):
+            lines.extend(["","## 计算前适用性复核","",r["assessment"]["markdown"]])
         (root/'report.md').write_text('\n'.join(lines)+'\n','utf-8')
     files=[f for f in (ROOT/'scripts').rglob('*.py') if '__pycache__' not in f.parts]
     if 'source' in formats:
         with zipfile.ZipFile(root/'source.zip','w',zipfile.ZIP_DEFLATED) as z:
-            for f in files+[ROOT/'assets/web/index.html',ROOT/'assets/bridge/public.csv',ROOT/'assets/bridge/materials.example.json',ROOT/'references/electrochemistry.md']+[ROOT/'assets/calibration'/a for a in ['separator_design.json', 'observed.csv', 'gitt.json', 'jansen.json', 'prediction.csv', 'eis_holdout.csv', 'thermal.json', 'compare.json', 'eis.json', 'discharge.json', 'design.json', 'profile.json', 'eis.csv', 'reference.csv']]+[ROOT/'requirements.txt']:
+            for f in files+[ROOT/'assets/web/index.html',ROOT/'assets/bridge/public.csv',ROOT/'assets/bridge/materials.example.json',ROOT/'references/electrochemistry.md',ROOT/'references/selection.md']+[ROOT/'assets/calibration'/a for a in ['separator_design.json', 'observed.csv', 'gitt.json', 'jansen.json', 'prediction.csv', 'eis_holdout.csv', 'thermal.json', 'compare.json', 'eis.json', 'discharge.json', 'design.json', 'profile.json', 'eis.csv', 'reference.csv']]+[ROOT/'requirements.txt']:
                 if f.exists() and not f.is_symlink():z.write(f,f.relative_to(ROOT).as_posix())
     (root/'result.json').write_text(dumps(r),'utf-8')
     if 'html' in formats:(root/'viewer.html').write_text(viewer({'config':c,'result':r,'models':{c['model']:catalog()[c['model']]}}),'utf-8')

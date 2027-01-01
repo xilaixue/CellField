@@ -14,7 +14,7 @@ from importlib.util import find_spec
 if find_spec("pybamm") is not None:
     from .dfn import MODELS as PB
     MODELS.update(PB)
-VERSION='1.2.0'
+VERSION='1.3.0'
 ROOT=Path(__file__).resolve().parents[2]
 
 def normal(obj):
@@ -51,6 +51,9 @@ def template(model,demo=False):
     d={'model':model,'mode':'demo' if demo else 'study','params':{k:v[2] if demo else None for k,v in spec['params'].items()},
        'units':{k:v[1] for k,v in spec['params'].items()}}
     if not demo:d.update(sources={k:'' for k in spec['params']},approval='')
+    if not demo and model=='wetting':
+        from .screen import wetting_fields
+        d["wetting_context"]=wetting_fields()
     return d
 
 def validate(c,require_approval=True):
@@ -61,6 +64,8 @@ def validate(c,require_approval=True):
     mode=c.get('mode')
     if mode not in ('study','demo'):issues.append('请明确 mode 为 study 或 demo')
     extras=set(c)-{'model','mode','params','units','sources','approval','porosity','map_source','mask','notes','case_id'}
+    if m=='wetting' and mode=='study':
+        extras.discard('wetting_context')
     if extras:issues.append('未知配置字段 '+','.join(sorted(extras)))
     p=c.get('params'); u=c.get('units',{}); src=c.get('sources',{})
     if not all(isinstance(d,dict) for d in (p,u,src)):return ['params / units / sources 应为字典']
@@ -93,6 +98,14 @@ def validate(c,require_approval=True):
             if a.dtype.kind not in 'iuf' or a.ndim!=2 or min(a.shape)<2 or a.size>262144 or not ((a>0)&(a<1)).all():raise ValueError
         except (ValueError,TypeError):
             issues.append('局部孔隙率应为矩形数值阵列，值严格介于 0 与 1，最多 262144 项')
+    if mode=='study' and m=='wetting' and not issues:
+        from .screen import wetting_review
+        try:
+            assessment=wetting_review(p,c.get("wetting_context",{}))
+            if assessment["status"]!="candidate":
+                issues.extend(assessment["questions"]+assessment["cautions"] or ["请复核浸润模型适用性。"])
+        except (TypeError,ValueError,ArithmeticError) as exc:
+            issues.append(str(exc))
     if mode=='study' and require_approval and not issues and c.get('approval')!=digest(c):
         issues.append('输入已齐，请人核对几何、材料、单位、边界及工况后确认本版摘要。')
     return issues
@@ -105,6 +118,10 @@ def run(c):
     if 'mask' in c:kw['mask']=c['mask']
     with np.errstate(over='raise',invalid='raise',divide='raise'):
         r=s['solve'](dict(c['params']),**kw)
+    if c['model']=='wetting' and c['mode']=='study':
+        from .screen import wetting_review
+        r["assessment"]=wetting_review(c["params"],c["wetting_context"])
+        r["limits"].append("已做管束适用性预筛，尚未证明实际误差在目标内。")
     if not r.get('checks') or not r.get('metrics'):raise ValueError('缺少自检或指标')
     if any(not isinstance(v,(bool,np.bool_)) for v in r['checks'].values()):raise ValueError('布尔自检无效')
     for f in r.get('fields',{}).values():

@@ -52,7 +52,7 @@ def growth(p):
                 limits=limits)
 
 
-def wetting(p):
+def wetting_columns(p):
     # Equal-area independent columns with a common porosity and different throat radii.
     nx, ny = p["nx"], p["ny"]
     L = p["length_mm"]*1e-3
@@ -63,6 +63,12 @@ def wetting(p):
     dp = p["pressure_kPa"]*1000 + 2*p["gamma_mN_m"]*1e-3*cosine/r
     c = r*r*np.maximum(dp, 0)/(4*p["resistance_factor"]*p["viscosity_mPas"]*1e-3)
     t = np.linspace(0, p["seconds"], 101)
+    return x,y,r,c,t,L
+
+
+def wetting(p):
+    x,y,r,c,t,L = wetting_columns(p)
+    ny = p["ny"]
     front = np.minimum(np.sqrt(t[:, None]*c[None, :]), L)
     # Exact cut-cell average for a sharp meniscus.
     def fill(u):

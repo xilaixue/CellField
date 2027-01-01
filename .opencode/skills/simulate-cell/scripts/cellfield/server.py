@@ -44,6 +44,9 @@ def serve(port,root,launch=False):
             path=urlsplit(self.path).path
             if not self.allowed(path):return
             if path=='/':return self.send(200,viewer(),'text/html; charset=utf-8')
+            if path=='/api/v1/assess/examples':
+                from .screen import cases
+                return self.send(200,cases())
             if path=='/api/v1/models':return self.send(200,{'models':catalog(),'formats':list(FORMATS)})
             m=re.fullmatch(r'/api/v1/files/([0-9a-f]{32})/([a-z0-9_]+\.[a-z0-9]+)',path)
             if m:
@@ -55,7 +58,7 @@ def serve(port,root,launch=False):
             path=urlsplit(self.path).path
             if not self.allowed(path):return
             try:
-                if path not in ('/api/v1/check','/api/v1/solve','/api/v1/chat'):return self.send(404,{'error':'未找到'})
+                if path not in ('/api/v1/check','/api/v1/solve','/api/v1/chat','/api/v1/assess'):return self.send(404,{'error':'未找到'})
                 if self.headers.get_content_type()!='application/json':return self.send(415,{'error':'需要 application/json'})
                 size=int(self.headers.get('Content-Length',0))
                 if not 0<size<=6_000_000:return self.send(413,{'error':'输入大小无效'})
@@ -63,15 +66,26 @@ def serve(port,root,launch=False):
                     if len(dict(pairs))!=len(pairs):raise ValueError('重复 JSON 字段')
                     return dict(pairs)
                 body=normal(json.loads(self.rfile.read(size),object_pairs_hook=unique))
+                if not isinstance(body,dict):
+                    raise ValueError("需要 JSON 对象")
+                if path.endswith("/assess") or (path.endswith("/chat") and "assessment" in body):
+                    from .regimes import assess
+                    if not isinstance(body,dict) or set(body)!={"assessment"}:
+                        raise ValueError("请单独传入 assessment，不得同时提交求解或审批。")
+                    return self.send(200,assess(body["assessment"]))
                 c=body['config']; errors=validate(c)
                 if path.endswith('/chat'):
                     from .chat import packet,missing
                     if errors:return self.send(200,missing(c))
                     if c.get('mode')=='demo' and body.get('explicit_demo') is not True:
                         return self.send(422,{'error':'仅明确要求示例时，传 explicit_demo=true。'})
+                extra={}
+                if path.endswith('check') and c.get("model")=="wetting" and c.get("mode")=="study" and not validate(c,False):
+                    from .screen import wetting_review
+                    extra["assessment"]=wetting_review(c["params"],c["wetting_context"])
                 if errors or path.endswith('check'):
                     return self.send(200 if path.endswith('check') else 422,{'status':'needs_input' if errors else 'ready',
-                        'questions':errors,'approval_needed':bool(errors and not validate(c,False)),'digest':digest(c)})
+                        'questions':errors,'approval_needed':bool(errors and not validate(c,False)),'digest':digest(c),**extra})
                 formats=body.get('formats',['csv','png','report','html'])
                 if not isinstance(formats,list) or set(formats)-set(FORMATS):raise ValueError('格式不支持')
                 if not slots.acquire(False):return self.send(429,{'error':'任务繁忙，请稍后重试'})
@@ -82,7 +96,7 @@ def serve(port,root,launch=False):
                     self.send(200,'{"job":"'+job+'","files":'+dumps(files)+',"result":'+raw+'}')
                 finally:slots.release()
             except subprocess.TimeoutExpired:self.send(408,{'error':'达到 300 秒上限，转至 CLI 核查。'})
-            except (ValueError,TypeError,KeyError,AttributeError,RecursionError,OverflowError) as err:self.send(422,{'error':str(err)[:400]})
+            except (ValueError,TypeError,KeyError,AttributeError,RecursionError,ArithmeticError) as err:self.send(422,{'error':str(err)[:400]})
             except OSError:self.send(500,{'error':'文件读写失败'})
     with ThreadingHTTPServer(('127.0.0.1',port),Handler) as server:
         url=f'http://127.0.0.1:{port}/';print(url,flush=True)
