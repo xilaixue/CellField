@@ -10,6 +10,19 @@ Use natural language to plan a battery study, solve a numerical model in Python,
 
 *Example only. A local deficit in separator porosity changes the current distribution. Equivalent thickness reflects a charge balance. It cannot establish deposit density or short-circuit risk.*
 
+## Choose the physics before solving
+
+CellField 1.3 screens assumptions against the observable and its error budget. It distinguishes pipe flow, external flow, gas effects, porous media and wetting. It also checks thermal gradients, species transport and activation kinetics. The same air stream may call for a friction law, a mean field or fluctuation statistics. An uncertain regime triggers a review.
+
+```bash
+python cf.py assess --demo air --pressure
+python cf.py assess --demo trapped
+python cf.py assess --demo coupled
+python cf.py assess --demo ranking
+```
+
+See the [selection guide](.opencode/skills/simulate-cell/references/selection.md) and [13 reproducible inputs and outcomes](evidence/selection.json). The command can estimate straight-pipe mean friction losses. RANS, LES and two-phase CFD require separate solvers. Existing wetting studies need `wetting_context` and renewed confirmation. Prefer the versioned ZIP for installation.
+
 ## Try it
 
 Download [the gallery](examples/CellField_Examples.html) and open the saved HTML in a browser to explore 18 precomputed examples offline. For live calculations, run these commands from the folder containing `cf.py` with 64-bit CPython 3.11 or 3.12. Use an approved Python package index.
@@ -66,7 +79,7 @@ The [main skill](.opencode/skills/simulate-cell/SKILL.md) asks the user to revie
 
 ## Electrochemical conventions
 
-Version 1.2 uses selected sections of Allen J. Bard and Larry R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, 2nd edition, Wiley (2001). [The equation map](.opencode/skills/simulate-cell/references/electrochemistry.md) lists pages, assumptions and model-specific limits across Chapters 1, 3, 5, 6, 8, 10 and 11.
+The electrochemical checks use selected sections of Allen J. Bard and Larry R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, 2nd edition, Wiley (2001). [The equation map](.opencode/skills/simulate-cell/references/electrochemistry.md) lists pages, assumptions and model-specific limits across Chapters 1, 3, 5, 6, 8, 10 and 11.
 
 - **CV** preserves oxidation-positive current. Its example gives a raw peak magnitude ratio of 0.721 and a ratio of 1.000 after accounting for the decaying forward current. Chapter 6 uses the cathodic-positive convention. Keep the two measurements distinct.
 - **EIS** exports signed Im(Z) for fitting and −Im(Z) for plotting. Chapter 10 uses the anodic-positive convention. A maximum at the edge of a frequency window is flagged.
@@ -89,6 +102,6 @@ python cf.py fundamentals
 python cf.py verify
 ```
 
-The v1.2.0 validation record has 53 software tests with optional dependencies installed. The base environment skips the optional STEP test. The separate verification command returns 3 because one of 21 checks misses its predefined tolerance. The 240 × 400 finite-volume solution gives 18.254247 °C at the probe. The [published COMSOL benchmark](https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.heat_convection_2d/heat_convection_2d.html) reports 18.265 °C on a different mesh. The 0.010753 K difference exceeds the 0.010 K threshold. See [the full record](evidence/验收说明.md).
+The v1.3.0 validation record has 68 software tests with optional dependencies installed. The base environment skips the optional STEP test. The separate verification command returns 3 because one of 21 checks misses its predefined tolerance. The 240 × 400 finite-volume solution gives 18.254247 °C at the probe. The [published COMSOL benchmark](https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.heat_convection_2d/heat_convection_2d.html) reports 18.265 °C on a different mesh. The 0.010753 K difference exceeds the 0.010 K threshold. See [the full record](evidence/验收说明.md).
 
 The bundled examples use illustrative or published inputs. Physical predictions require matched experimental validation. The moving-interface approximation assumes a continuous surface and small compression. It cannot predict dendrite branching, penetration, short-circuit onset, or cell lifetime.
